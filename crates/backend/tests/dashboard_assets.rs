@@ -127,3 +127,63 @@ async fn dashboard_html_references_brand_assets() {
     }
     assert!(!html.contains("dot-logo"));
 }
+
+#[tokio::test]
+async fn dashboard_session_zone_matches_mobile_parity_contract() {
+    let (state, _rx) = new_state();
+    let router = build_local_router(state);
+    let (status, _headers, body) = get(&router, "/").await;
+    assert_eq!(status, StatusCode::OK);
+    let html = String::from_utf8(body).unwrap();
+    for expected in [
+        "--page: #ffffff",
+        "--page: #191919",
+        "--bubble: #252525",
+        "--fill-primary: #191919",
+        "--fill-primary: #efefef",
+        "id=\"dashboard-view\"",
+        "id=\"session-view\"",
+        "id=\"session-header\"",
+        "id=\"conversation-messages\"",
+        "id=\"session-composer\"",
+        "id=\"session-filters\"",
+        "id=\"sessions-list\"",
+        "id=\"attachment-input\"",
+        "id=\"sheet-layer\"",
+        "id=\"lightbox\"",
+        "New session",
+        "Search sessions",
+        "Send a prompt to this session…",
+        "Prompt queued for delivery",
+        "Delivery is uncertain. Check the session before resending.",
+        "/api/v1/projects",
+        "/api/v1/sessions/",
+        "/conversation?limit=50",
+        "/attachments?filename=",
+        "/notifications/settings",
+        "/interactions/",
+        "\"crc_draft_\" + sessionId",
+        "buildConversationEntries",
+        "buildConversationNodes",
+        "pendingInteractionForToolUse",
+        "renderMarkdown",
+        "safeUrl",
+        "AskUserQuestion",
+        "ExitPlanMode",
+        "renderActivityNode",
+        "renderQuestionFormFields",
+        "data-zoom-src",
+        "data-doc-preview",
+    ] {
+        assert!(html.contains(expected), "dashboard missing {expected}");
+    }
+    assert!(
+        !html.contains("cdn."),
+        "dashboard must be self-contained without CDNs"
+    );
+    assert!(
+        !html.contains("<script src="),
+        "dashboard must not load external scripts"
+    );
+    assert!(!html.contains("dot-logo"));
+}

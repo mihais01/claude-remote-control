@@ -8,190 +8,499 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #f7f6f3;
-    --surface: #ffffff;
-    --surface-2: #f0efeb;
-    --border: #e2e0d9;
-    --text: #1f1e1c;
-    --muted: #6b6862;
-    --accent: #c96442;
-    --accent-soft: #f6e7e1;
-    --ok: #2f7d4f;
-    --ok-soft: #e3f3ea;
-    --warn: #9a6700;
-    --warn-soft: #fbf0d9;
-    --err: #b42318;
-    --err-soft: #fbe5e3;
-    --info: #2b5f9e;
-    --info-soft: #e4eefb;
+    --page: #ffffff;
+    --sidebar: #fafafa;
+    --surface1: #ffffff;
+    --surface2: #ffffff;
+    --surface3: #ffffff;
+    --popover: #ffffff;
+    --border: rgba(0,0,0,.08);
+    --border-strong: rgba(11,11,11,.20);
+    --text-primary: rgba(0,0,0,.90);
+    --text-secondary: rgba(0,0,0,.60);
+    --text-placeholder: rgba(0,0,0,.54);
+    --text-disabled: rgba(11,11,11,.35);
+    --fill-primary: #191919;
+    --fill-primary-hover: #3c3c3c;
+    --on-primary: #ffffff;
+    --fill-secondary: rgba(0,0,0,.05);
+    --fill-secondary-hover: rgba(0,0,0,.075);
+    --ghost-hover: rgba(0,0,0,.05);
+    --ghost-selected: rgba(0,0,0,.10);
+    --fill-field: rgba(11,11,11,.05);
+    --fill-disabled: rgba(0,0,0,.024);
+    --brand: #d97757;
+    --brand-emphasized: #ba5b3c;
+    --on-brand: #ffffff;
+    --accent: #257de0;
+    --text-accent: #1757ac;
+    --bg-accent: rgba(37,125,224,.12);
+    --border-accent: rgba(37,125,224,.22);
+    --success-fill: #10a122;
+    --text-success: #006c10;
+    --bg-success: rgba(16,161,34,.14);
+    --border-success: rgba(16,161,34,.26);
+    --success-bg-opaque: #def2e0;
+    --danger-fill: #c83839;
+    --danger-fill-hover: #a42528;
+    --text-danger: #a42528;
+    --bg-danger: rgba(220,60,61,.12);
+    --border-danger: rgba(220,60,61,.22);
+    --danger-bg-opaque: #fbe8e8;
+    --on-danger: #ffffff;
+    --warning-fill: #fbb315;
+    --warning-fill-hover: #e49c06;
+    --text-warning: #895902;
+    --on-warning: #442800;
+    --bg-warning: rgba(251,179,21,.12);
+    --border-warning: rgba(251,179,21,.29);
+    --warning-bg-opaque: #fff6e3;
+    --bubble: #f2f2f2;
+    --code-bg: #f3f3f3;
     --mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #161514;
-      --surface: #1f1e1c;
-      --surface-2: #282623;
-      --border: #34312d;
-      --text: #eeece7;
-      --muted: #a39e96;
-      --accent: #e08563;
-      --accent-soft: #3a2820;
-      --ok: #6fcf97;
-      --ok-soft: #1c3527;
-      --warn: #e3b341;
-      --warn-soft: #3a2e14;
-      --err: #f97066;
-      --err-soft: #3d1f1c;
-      --info: #7cb3f0;
-      --info-soft: #1b2c42;
+      --page: #191919;
+      --sidebar: #1f1f1f;
+      --surface1: #191919;
+      --surface2: #1f1f1f;
+      --surface3: #1f1f1f;
+      --popover: #303030;
+      --border: rgba(255,255,255,.04);
+      --border-strong: rgba(255,255,255,.20);
+      --text-primary: rgba(255,255,255,.93);
+      --text-secondary: rgba(255,255,255,.57);
+      --text-placeholder: rgba(255,255,255,.45);
+      --text-disabled: rgba(255,255,255,.35);
+      --fill-primary: #efefef;
+      --fill-primary-hover: #d7d7d7;
+      --on-primary: #191919;
+      --fill-secondary: rgba(255,255,255,.15);
+      --fill-secondary-hover: rgba(255,255,255,.22);
+      --ghost-hover: rgba(255,255,255,.075);
+      --ghost-selected: rgba(255,255,255,.15);
+      --fill-field: rgba(255,255,255,.05);
+      --fill-disabled: rgba(255,255,255,.05);
+      --brand: #d97757;
+      --brand-emphasized: #ba5b3c;
+      --on-brand: #ffffff;
+      --accent: #257de0;
+      --text-accent: #6aabf1;
+      --bg-accent: rgba(37,125,224,.12);
+      --border-accent: rgba(37,125,224,.22);
+      --success-fill: #10a122;
+      --text-success: #53c556;
+      --bg-success: rgba(16,161,34,.12);
+      --border-success: rgba(16,161,34,.22);
+      --success-bg-opaque: #18291a;
+      --danger-fill: #dc3c3d;
+      --danger-fill-hover: #c83839;
+      --text-danger: #f49090;
+      --bg-danger: rgba(220,60,61,.20);
+      --border-danger: rgba(220,60,61,.22);
+      --danger-bg-opaque: #402020;
+      --on-danger: #ffffff;
+      --warning-fill: #fbb315;
+      --warning-fill-hover: #e49c06;
+      --text-warning: #e49c06;
+      --on-warning: #442800;
+      --bg-warning: rgba(251,179,21,.08);
+      --border-warning: rgba(251,179,21,.15);
+      --warning-bg-opaque: #2b2519;
+      --bubble: #252525;
+      --code-bg: #252525;
     }
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--page);
+    color: var(--text-primary);
     font-family: var(--sans);
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
-  header.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  .brand h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
-  .brand .brand-logo { width: 22px; height: 22px; border-radius: 5px; flex: 0 0 auto; display: block; }
-  .brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  button, input, select, textarea { font-family: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--text-accent); text-decoration: underline; }
+  .ico { width: 20px; height: 20px; display: block; flex: 0 0 auto; }
+  .ico.sm { width: 16px; height: 16px; }
+  .ico.xs { width: 14px; height: 14px; }
+  .app-shell { max-width: 1320px; margin: 0 auto; padding: 0 16px 40px; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 60px; padding: 8px 0; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand img { width: 26px; height: 26px; border-radius: 6px; flex: 0 0 auto; }
+  .brand .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand .brand-sub { font-size: 12px; color: var(--text-secondary); }
   .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill {
     display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); white-space: nowrap;
+    font-size: 12px; font-weight: 600; color: var(--text-secondary);
+    border: 1px solid var(--border); background: var(--surface2); white-space: nowrap;
   }
-  .pill .ind { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-  .pill.live .ind { background: var(--ok); }
-  .pill.connecting .ind { background: var(--warn); }
-  .pill.neutral { color: var(--muted); }
-  .demo-note {
-    margin: 0 0 18px; padding: 10px 12px; border-radius: 10px; background: var(--warn-soft);
-    color: var(--text); font-size: 12.5px; border: 1px solid var(--border);
-  }
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
-  .stat .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .stat .value { font-size: 22px; font-weight: 650; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  section.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; min-width: 0; }
-  section.panel + section.panel { margin-top: 16px; }
-  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-  .panel-head h2 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: 0.01em; }
-  .panel-head span { color: var(--muted); font-size: 12px; }
-  .panel-head .search-input {
-    flex: 1; min-width: 140px; max-width: 260px; margin-left: auto; align-self: center;
-    padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px;
-    background: var(--bg); color: var(--text); font: inherit; font-size: 12.5px;
-  }
-  .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 22px 12px; border: 1px dashed var(--border); border-radius: 10px; }
+  .pill .ind { width: 7px; height: 7px; border-radius: 50%; background: var(--text-secondary); }
+  .pill.live .ind { background: var(--success-fill); }
+  .pill.connecting .ind { background: var(--warning-fill); }
+  .pill.offline .ind { background: var(--danger-fill); }
   .btn {
-    border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 7px 12px; border-radius: 9px;
-    font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; line-height: 1.3;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary);
+    padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.2;
+    min-height: 36px;
   }
-  .btn:hover:not(:disabled) { border-color: var(--muted); }
-  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-  .btn.primary { background: var(--ok); border-color: var(--ok); color: #fff; }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #0f1a13; } }
-  .btn.danger { background: var(--err); border-color: var(--err); color: #fff; }
-  .btn.small { padding: 4px 8px; font-size: 12px; border-radius: 7px; }
-  .btn.ghost { background: transparent; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
-    font-size: 11px; font-weight: 650; letter-spacing: 0.02em; white-space: nowrap; background: var(--surface-2); color: var(--muted);
+  .btn:hover:not(:disabled) { background: var(--ghost-hover); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn.primary { background: var(--fill-primary); border-color: var(--fill-primary); color: var(--on-primary); }
+  .btn.primary:hover:not(:disabled) { background: var(--fill-primary-hover); border-color: var(--fill-primary-hover); }
+  .btn.tonal { background: var(--ghost-selected); border-color: transparent; }
+  .btn.tonal:hover:not(:disabled) { background: var(--fill-secondary-hover); }
+  .btn.danger { background: var(--danger-fill); border-color: var(--danger-fill); color: var(--on-danger); }
+  .btn.danger:hover:not(:disabled) { background: var(--danger-fill-hover); }
+  .btn.text { border-color: transparent; background: transparent; padding-inline: 10px; }
+  .btn.text.danger-text { color: var(--text-danger); }
+  .btn.small { min-height: 30px; padding: 5px 10px; font-size: 12px; border-radius: 10px; }
+  .btn.block { width: 100%; min-height: 46px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 0; background: transparent;
+    color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center;
   }
-  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .badge.running, .badge.sending, .badge.queued { background: var(--info-soft); color: var(--info); }
-  .badge.waiting_for_permission, .badge.waiting_for_user_input, .badge.waiting_for_plan_approval,
-  .badge.pending, .badge.submitted, .badge.delivery_uncertain { background: var(--warn-soft); color: var(--warn); }
-  .badge.completed, .badge.idle, .badge.confirmed, .badge.approved { background: var(--ok-soft); color: var(--ok); }
-  .badge.failed, .badge.interrupted, .badge.disconnected, .badge.rejected { background: var(--err-soft); color: var(--err); }
-  .badge.closed, .badge.unknown, .badge.starting, .badge.expired, .badge.cancelled { background: var(--surface-2); color: var(--muted); }
+  .icon-btn:hover { background: var(--ghost-hover); color: var(--text-primary); }
+  .card {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 16px;
+    min-width: 0;
+  }
+  .card.padded { padding: 14px; }
+  .muted { color: var(--text-secondary); }
+  .small { font-size: 12px; }
+  .mono { font-family: var(--mono); }
+  .nowrap { white-space: nowrap; }
+  .spinner {
+    width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border-strong);
+    border-top-color: var(--text-primary); animation: spin .8s linear infinite; display: inline-block;
+  }
+  .spinner.sm { width: 15px; height: 15px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .center-box { display: flex; align-items: center; justify-content: center; padding: 32px; }
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
+  .empty-state .ico { width: 42px; height: 42px; margin: 0 auto 12px; color: var(--border-strong); }
+  .empty-state .title { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+  .empty-state .msg { margin-top: 6px; font-size: 13px; }
+  .error-banner {
+    display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 12px;
+    background: var(--danger-bg-opaque); border: 1px solid var(--border-danger); color: var(--text-danger);
+    font-size: 12.5px;
+  }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: .2px; border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .status-badge.no-dot::before { display: none; }
+  .tone-neutral { background: var(--fill-secondary); color: var(--text-secondary); border-color: var(--border); }
+  .tone-info { background: var(--bg-accent); color: var(--text-accent); border-color: var(--border-accent); }
+  .tone-warning { background: var(--bg-warning); color: var(--text-warning); border-color: var(--border-warning); }
+  .tone-success { background: var(--bg-success); color: var(--text-success); border-color: var(--border-success); }
+  .tone-danger { background: var(--bg-danger); color: var(--text-danger); border-color: var(--border-danger); }
+  .tone-brand { background: var(--bg-success); color: var(--brand-emphasized); border-color: var(--border-success); }
+  .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; margin-top: 8px; }
+  .side-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .main-col { min-width: 0; }
+  @media (max-width: 1000px) {
+    .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+    .side-col { order: 2; }
+  }
+  .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .stat-card { padding: 11px 12px; border-radius: 16px; }
+  .stat-card .label { font-size: 11px; font-weight: 600; letter-spacing: .4px; color: var(--text-secondary); text-transform: uppercase; }
+  .stat-card .label.highlight { color: var(--text-warning); }
+  .stat-card .value { font-size: 24px; font-weight: 700; line-height: 1.15; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat-card .value.highlight { color: var(--text-warning); }
+  .pending-callout {
+    margin-top: 14px; width: 100%; text-align: left; border: 1px solid var(--border-warning);
+    background: var(--warning-bg-opaque); color: var(--text-warning); border-radius: 16px; padding: 14px;
+    display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px;
+  }
+  .pending-callout .ico { flex: 0 0 auto; }
+  .pending-callout span { flex: 1; }
+  .sessions-toolbar { display: flex; justify-content: flex-end; margin-top: 16px; }
+  .search-field {
+    display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 0 12px;
+    background: var(--popover); border: 1px solid var(--border); border-radius: 12px;
+  }
+  .search-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .search-field .ico { color: var(--text-placeholder); }
+  .search-field input {
+    flex: 1; border: 0; outline: 0; background: transparent; color: var(--text-primary);
+    padding: 11px 0; font-size: 14px; min-width: 0;
+  }
+  .search-field input::placeholder, textarea::placeholder, input::placeholder { color: var(--text-placeholder); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; }
+  .chip {
+    border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary);
+    padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap;
+  }
+  .chip.selected { background: var(--ghost-selected); border-color: transparent; font-weight: 600; }
+  .sessions-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .folder-card { cursor: pointer; }
+  .folder-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; width: 100%; background: transparent; border: 0; color: inherit; text-align: left; }
+  .folder-head .ico.folder { color: var(--text-secondary); }
+  .folder-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .folder-count {
+    padding: 1px 8px; border-radius: 10px; background: var(--code-bg); color: var(--text-secondary);
+    font-size: 11.5px; font-weight: 600;
+  }
+  .folder-head .chev { color: var(--text-secondary); transition: transform .12s; }
+  .folder-head .chev.open { transform: rotate(180deg); }
+  .folder-sessions { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+  .session-card { padding: 14px; text-align: left; cursor: pointer; display: block; width: 100%; color: var(--text-primary); }
+  .session-card:hover { border-color: var(--border-strong); }
+  .session-card .head { display: flex; align-items: flex-start; gap: 8px; }
+  .session-card .title { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+  .session-card .cwd { margin-top: 3px; font-family: var(--mono); font-size: 12px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .session-card .permission-line { margin-top: 8px; }
+  .session-card .tool-line { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--text-secondary); }
+  .session-card .kv { margin-top: 8px; }
+  .session-card .kv .k { font-size: 11px; color: var(--text-secondary); }
+  .session-card .kv .v { font-size: 12.5px; color: var(--text-primary); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .session-card .foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--text-secondary); }
+  .panel { padding: 14px; }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .panel-head h2 { margin: 0; font-size: 14px; font-weight: 700; }
+  .panel-head .count { color: var(--text-secondary); font-size: 12px; }
   .interaction {
-    border: 1px solid var(--border); border-left: 4px solid var(--warn); border-radius: 12px; padding: 12px;
-    margin-bottom: 10px; background: var(--surface); min-width: 0;
+    border: 1px solid var(--border); border-left: 4px solid var(--warning-fill); border-radius: 14px;
+    padding: 12px; margin-bottom: 10px; background: var(--surface2); min-width: 0;
   }
   .interaction:last-child { margin-bottom: 0; }
-  .interaction .ihead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .interaction .tool { font-family: var(--mono); font-size: 12px; font-weight: 650; background: var(--warn-soft); color: var(--warn); padding: 1px 7px; border-radius: 6px; }
-  .interaction .where { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
-  .interaction .summary { font-size: 13.5px; margin: 6px 0 0; overflow-wrap: anywhere; }
-  .interaction pre, .prompt-item pre {
-    margin: 8px 0 0; padding: 9px; border-radius: 8px; background: var(--surface-2); font-family: var(--mono);
-    font-size: 11.5px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto;
+  .ihead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tool-chip {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; background: var(--warning-bg-opaque);
+    color: var(--text-warning); padding: 2px 7px; border-radius: 7px;
   }
-  .interaction .meta { color: var(--muted); font-size: 11.5px; margin-top: 7px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .interaction textarea, .composer textarea {
-    width: 100%; margin-top: 8px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text);
-    padding: 8px 9px; font: inherit; font-size: 13px; resize: vertical; min-height: 38px;
+  .where { color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+  .interaction .summary { font-size: 13px; margin: 6px 0 0; overflow-wrap: anywhere; }
+  .interaction pre, .md-code {
+    margin: 8px 0 0; padding: 9px; border-radius: 9px; background: var(--code-bg); font-family: var(--mono);
+    font-size: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow-y: auto;
   }
+  .interaction .meta { color: var(--text-secondary); font-size: 11.5px; margin-top: 7px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .interaction textarea, .field textarea, .field select, .field input {
+    width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--popover); color: var(--text-primary);
+    padding: 10px 12px; font-size: 13.5px; resize: vertical; outline: none;
+  }
+  .interaction textarea { margin-top: 8px; min-height: 40px; }
+  .interaction textarea:focus, .field textarea:focus, .field select:focus, .field input:focus { border-color: var(--accent); }
   .interaction .actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
-  .inline-error { color: var(--err); font-size: 12.5px; margin-top: 6px; }
-  .session { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--surface); min-width: 0; }
-  .session:last-child { margin-bottom: 0; }
-  .session .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .session .project { font-weight: 650; font-size: 14px; overflow-wrap: anywhere; }
-  .session .title { font-size: 13.5px; margin-top: 2px; overflow-wrap: anywhere; }
-  .session .cwd { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
-  .session .meta { color: var(--muted); font-size: 11.5px; margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .kv { margin-top: 8px; display: grid; gap: 5px; }
-  .kv .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .kv .v { font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
-  .kv .v.mono { font-family: var(--mono); font-size: 12px; }
-  .pending-banner { margin-top: 8px; padding: 8px 10px; border-radius: 9px; background: var(--warn-soft); border: 1px solid var(--border); font-size: 12.5px; }
-  .composer { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
-  .composer .actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
-  .composer .hint { color: var(--muted); font-size: 11.5px; }
-  .prompts { margin-top: 8px; display: grid; gap: 6px; }
-  .prompt-item { border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12.5px; min-width: 0; }
-  .prompt-item .pline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .prompt-item .ptext { margin-top: 4px; color: var(--muted); overflow-wrap: anywhere; white-space: pre-wrap; }
-  .prompt-item .perror { color: var(--err); margin-top: 3px; font-size: 12px; overflow-wrap: anywhere; }
-  .pair-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .pair-code {
-    font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: 0.08em; padding: 6px 12px;
-    border-radius: 9px; background: var(--accent-soft); color: var(--accent);
-  }
-  .devices { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-  .device-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; }
-  .device-row .dmeta { color: var(--muted); font-size: 11.5px; }
-  .events { display: flex; flex-direction: column; gap: 8px; max-height: 640px; overflow-y: auto; padding-right: 2px; }
-  .event { border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; background: var(--surface); min-width: 0; }
+  .hint { color: var(--text-secondary); font-size: 12px; }
+  .inline-error { color: var(--text-danger); font-size: 12.5px; margin-top: 6px; }
+  .events { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; padding-right: 2px; }
+  .event { border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; background: var(--surface2); min-width: 0; }
   .event .hline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .event .time { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; white-space: nowrap; }
-  .event .kind { font-family: var(--mono); font-size: 10.5px; font-weight: 650; padding: 1px 6px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-  .event .sess { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
-  .event .summary { font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .event .time { font-family: var(--mono); font-size: 11px; color: var(--text-secondary); margin-left: auto; white-space: nowrap; }
+  .event .kind { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--bg-accent); color: var(--text-accent); white-space: nowrap; }
+  .event .sess { font-size: 11px; color: var(--text-secondary); overflow-wrap: anywhere; }
+  .event .summary { font-size: 12.5px; margin-top: 4px; overflow-wrap: anywhere; white-space: pre-wrap; }
   .event details { margin-top: 5px; }
-  .event details summary { cursor: pointer; font-size: 11.5px; color: var(--muted); user-select: none; }
-  .event pre { margin: 6px 0 0; padding: 8px; border-radius: 7px; background: var(--surface-2); font-family: var(--mono); font-size: 11px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; }
-  .pair-view { max-width: 460px; margin: 8vh auto 0; }
-  .pair-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-  .pair-card h2 { margin: 0 0 4px; font-size: 18px; }
-  .pair-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
-  .pair-card label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
-  .pair-card input { width: 100%; padding: 10px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
-  .pair-card input.code { font-family: var(--mono); font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .event summary { cursor: pointer; font-size: 11.5px; color: var(--text-secondary); }
+  .event pre { margin: 6px 0 0; padding: 8px; border-radius: 8px; background: var(--code-bg); font-family: var(--mono); font-size: 11px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; }
+  .pair-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pair-code { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .08em; padding: 6px 12px; border-radius: 10px; background: var(--bg-accent); color: var(--text-accent); }
+  .devices { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .device-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .device-row .dmeta { color: var(--text-secondary); font-size: 11.5px; }
+  .pair-view { max-width: 460px; margin: 8vh auto 0; padding: 0 16px; }
+  .pair-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .pair-card h2 { margin: 0 0 4px; font-size: 20px; }
+  .pair-card p { margin: 0 0 14px; color: var(--text-secondary); font-size: 13px; }
+  .pair-card label { display: block; font-size: 12px; color: var(--text-secondary); margin: 10px 0 4px; }
+  .pair-card input { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--popover); color: var(--text-primary); font: inherit; outline: none; }
+  .pair-card input:focus { border-color: var(--accent); }
+  .pair-card input.code { font-family: var(--mono); font-size: 18px; letter-spacing: .12em; text-transform: uppercase; }
   .pair-card .btn { width: 100%; margin-top: 14px; padding: 10px 12px; }
-  .pair-error { color: var(--err); font-size: 12.5px; margin-top: 8px; min-height: 18px; }
-  footer { margin-top: 20px; color: var(--muted); font-size: 11.5px; text-align: center; }
+  .pair-error { color: var(--text-danger); font-size: 12.5px; margin-top: 8px; min-height: 18px; }
+  footer { margin-top: 24px; color: var(--text-secondary); font-size: 11.5px; text-align: center; }
+
+  /* Session detail */
+  body.in-session .topbar { display: none; }
+  body.in-session .app-shell { max-width: 920px; padding-bottom: 0; }
+  .session-header {
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 6px;
+    padding: 8px 0; background: var(--page); border-bottom: 1px solid var(--border);
+  }
+  .session-title-block { flex: 1; min-width: 0; }
+  .session-title-block .name { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .session-title-block .project { font-size: 12px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .session-view { display: flex; flex-direction: column; height: calc(100vh - 1px); min-height: 420px; }
+  .conversation-pane { flex: 1; overflow-y: auto; padding: 8px 2px 16px; scroll-behavior: auto; }
+  .conversation-messages { display: flex; flex-direction: column; gap: 2px; }
+  .older-indicator { text-align: center; font-size: 12px; color: var(--text-secondary); padding: 10px; }
+  .user-row { display: flex; justify-content: flex-end; margin: 5px 0; }
+  .user-bubble {
+    max-width: min(78%, 520px); background: var(--bubble); border: 1px solid var(--border); border-radius: 16px;
+    padding: 10px 13px; min-width: 0;
+  }
+  .assistant-row { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; }
+  .assistant-avatar {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--ghost-selected); color: var(--brand);
+    display: flex; align-items: center; justify-content: center; flex: 0 0 auto; margin-top: 1px;
+  }
+  .assistant-avatar .ico { width: 15px; height: 15px; }
+  .assistant-body { flex: 1; min-width: 0; }
+  .truncated-note { font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; }
+  .markdown { font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+  .markdown > :first-child { margin-top: 0; }
+  .markdown > :last-child { margin-bottom: 0; }
+  .markdown p { margin: 8px 0; white-space: pre-wrap; }
+  .markdown h1, .markdown h2, .markdown h3, .markdown h4 { margin: 12px 0 6px; line-height: 1.3; }
+  .markdown h1 { font-size: 20px; }
+  .markdown h2 { font-size: 18px; }
+  .markdown h3 { font-size: 16px; }
+  .markdown ul, .markdown ol { margin: 6px 0; padding-left: 22px; }
+  .markdown li { margin: 2px 0; }
+  .markdown blockquote { margin: 8px 0; padding: 4px 10px; border-left: 3px solid var(--border-strong); color: var(--text-secondary); }
+  .markdown code { font-family: var(--mono); font-size: .9em; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
+  .markdown pre.md-code code { background: transparent; padding: 0; font-size: 12px; }
+  .markdown a { color: var(--text-accent); }
+  .activity-group { margin: 2px 0; }
+  .activity-row, .expand-row {
+    display: flex; align-items: center; gap: 8px; width: 100%; background: transparent; border: 0;
+    color: var(--text-secondary); padding: 6px 4px; min-height: 30px; text-align: left;
+  }
+  .activity-row:hover, .expand-row:hover { background: var(--ghost-hover); border-radius: 8px; }
+  .activity-title { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .activity-status { font-size: 11.5px; font-weight: 600; }
+  .activity-status.failed { color: var(--text-danger); }
+  .activity-row .chev, .expand-row .chev { transition: transform .12s; }
+  .activity-row .chev.open, .expand-row .chev.open { transform: rotate(180deg); }
+  .activity-body { padding: 3px 4px 8px; display: flex; flex-direction: column; gap: 8px; }
+  .expand-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface2); margin: 4px 0; overflow: hidden; }
+  .expand-row { padding: 8px 10px; color: var(--text-primary); }
+  .expand-row .name { font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
+  .expand-row .sub { color: var(--text-secondary); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .expand-row .lead-icon { color: var(--text-secondary); }
+  .expand-row .lead-icon.failed { color: var(--text-danger); }
+  .expand-body { padding: 0 10px 10px; }
+  .detail-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface2); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .detail-card .dhead { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
+  .detail-card .dhead .status { margin-left: auto; font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
+  .detail-card .dhead .status.failed { color: var(--text-danger); }
+  .code-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+  .code-box {
+    width: 100%; margin-top: 4px; padding: 9px; border-radius: 9px; background: var(--code-bg);
+    font-family: var(--mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow-y: auto;
+    color: var(--text-primary);
+  }
+  .code-box.error { color: var(--text-danger); }
+  .code-foot { font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; }
+  .media-img {
+    max-width: min(100%, 360px); max-height: 320px; border-radius: 12px; border: 1px solid var(--border);
+    display: block; cursor: zoom-in; object-fit: contain; background: var(--code-bg);
+  }
+  .media-inline { margin-top: 6px; }
+  .doc-tile {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--border);
+    border-radius: 12px; background: var(--surface2); margin-top: 6px; min-width: 0;
+  }
+  .doc-tile .doc-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--code-bg); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); flex: 0 0 auto; }
+  .doc-tile .doc-info { flex: 1; min-width: 0; }
+  .doc-tile .doc-name { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .doc-tile .doc-meta { font-size: 11px; color: var(--text-secondary); }
+  .doc-tile .doc-actions { display: flex; gap: 2px; flex: 0 0 auto; }
+  .prompt-delivery { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .prompt-delivery .note { font-size: 11.5px; color: var(--text-warning); }
+  .prompt-delivery .err { font-size: 11.5px; color: var(--text-danger); overflow-wrap: anywhere; }
+  .prompt-delivery .detail { font-size: 11.5px; color: var(--text-secondary); overflow-wrap: anywhere; }
+  .inline-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface2); padding: 14px; margin: 6px 0; }
+  .inline-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .inline-card-head .ico { color: var(--text-accent); }
+  .inline-card-head .t { flex: 1; font-size: 13.5px; font-weight: 700; }
+  .question-block { border: 1px solid var(--border); border-radius: 14px; background: var(--surface2); padding: 14px; margin-bottom: 12px; }
+  .question-header { font-size: 11px; font-weight: 700; letter-spacing: .4px; color: var(--text-warning); text-transform: uppercase; }
+  .question-text { font-size: 14px; font-weight: 600; margin-top: 3px; }
+  .question-option {
+    display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; margin-top: 6px; border-radius: 10px;
+    background: var(--code-bg); border: 1px solid transparent; cursor: pointer;
+  }
+  .question-option.selected { background: var(--ghost-selected); border-color: var(--border-accent); }
+  .question-option input { margin: 2px 0 0; accent-color: var(--fill-primary); }
+  .question-option .label { font-size: 13px; }
+  .question-option .desc { font-size: 11.5px; color: var(--text-secondary); }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; color: var(--text-secondary); }
+  .field select { appearance: auto; }
+  .pending-card { border: 1px solid var(--border-warning); background: var(--warning-bg-opaque); border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .pending-card .ico { color: var(--text-warning); }
+  .pending-card .info { flex: 1; min-width: 0; }
+  .pending-card .t { font-size: 13px; font-weight: 700; color: var(--text-warning); }
+  .pending-card .s { font-size: 12px; color: var(--text-warning); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .composer-dock { border-top: 1px solid var(--border); background: var(--surface1); padding: 10px 0 12px; margin-top: auto; }
+  .staged-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+  .staged-chip { position: relative; display: flex; align-items: center; gap: 6px; max-width: 190px; padding: 6px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface2); font-size: 12px; flex: 0 0 auto; }
+  .staged-chip img { width: 34px; height: 34px; object-fit: cover; border-radius: 7px; }
+  .staged-chip .sname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .staged-chip .sremove { border: 0; background: transparent; color: var(--text-secondary); padding: 2px; display: inline-flex; }
+  .composer-field { display: flex; align-items: flex-end; gap: 6px; border: 1px solid var(--border); border-radius: 16px; background: var(--popover); padding: 6px; }
+  .composer-field:focus-within { border-color: var(--accent); }
+  .composer-field textarea { flex: 1; border: 0; outline: 0; background: transparent; color: var(--text-primary); resize: none; padding: 8px 4px; font-size: 14px; line-height: 1.4; max-height: 160px; min-height: 24px; }
+  .composer-field .icon-btn { width: 36px; height: 36px; }
+  .composer-field .send-btn { min-height: 36px; border-radius: 12px; padding: 7px 12px; }
+  .composer-hint { font-size: 11.5px; color: var(--text-secondary); margin-top: 5px; }
+  .composer-error { margin-bottom: 8px; }
+  .sheet-layer { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+  .sheet {
+    position: relative; width: min(620px, 100%); max-height: 88vh; overflow-y: auto; background: var(--popover);
+    color: var(--text-primary); border: 1px solid var(--border); border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgba(0,0,0,.18);
+  }
+  @media (min-width: 720px) {
+    .sheet-layer { align-items: center; padding: 24px; }
+    .sheet { border-radius: 20px; padding: 20px; box-shadow: 0 12px 50px rgba(0,0,0,.28); }
+  }
+  .sheet-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .sheet-head .sheet-title { flex: 1; font-size: 16px; font-weight: 700; }
+  .sheet-head .sheet-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
+  .sheet-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .sheet .field + .field { margin-top: 10px; }
+  .sheet textarea { min-height: 92px; }
+  .switch-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; }
+  .switch-row .st { font-size: 13.5px; }
+  .switch-row .ss { font-size: 12px; color: var(--text-secondary); }
+  .switch { position: relative; width: 42px; height: 24px; flex: 0 0 auto; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--fill-secondary); padding: 0; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--text-secondary); transition: transform .12s, background .12s; }
+  .switch.on { background: var(--fill-primary); border-color: var(--fill-primary); }
+  .switch.on::after { transform: translateX(18px); background: var(--on-primary); }
+  .info-row { display: flex; gap: 8px; padding: 3px 0; font-size: 12.5px; }
+  .info-row .k { width: 118px; flex: 0 0 auto; color: var(--text-secondary); }
+  .info-row .v { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .toast-wrap { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast { background: var(--fill-primary); color: var(--on-primary); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 500; box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: min(520px, 90vw); }
+  .lightbox { position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,.86); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  .lightbox .close-lb { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 620px) {
+    .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .app-shell { padding-inline: 12px; }
+    .user-bubble { max-width: 88%; }
+    .conversation-pane { padding-inline: 0; }
+  }
 </style>
 </head>
 <body>
-<div id="pair-view" class="wrap pair-view" hidden>
+<div id="pair-view" class="pair-view" hidden>
   <div class="pair-card">
     <h2>Pair this device</h2>
     <p>Enter the pairing code shown on the workstation's local dashboard (<code>http://127.0.0.1:8787</code>). Codes expire and can be used once.</p>
@@ -204,72 +513,149 @@
   </div>
 </div>
 
-<div id="app-view" class="wrap" hidden>
-  <header class="top">
+<div id="app-view" class="app-shell" hidden>
+  <header class="topbar">
     <div class="brand">
-      <h1><img class="brand-logo" src="/favicon.svg" alt="" width="22" height="22">Claude Remote Control</h1>
-      <p>Step 3 demo · remote permissions and prompt submission</p>
+      <img class="brand-logo" src="/favicon.svg" alt="" width="26" height="26">
+      <div>
+        <div class="brand-title">Claude Remote Control</div>
+        <div class="brand-sub" id="brand-sub"></div>
+      </div>
     </div>
     <div class="header-right">
       <span id="device-chip" class="pill neutral" hidden></span>
-      <button id="unpair-btn" class="btn small ghost" type="button" hidden>Unpair</button>
+      <button id="unpair-btn" class="btn small text" type="button" hidden>Unpair</button>
       <span id="conn" class="pill connecting"><span class="ind"></span><span id="conn-text">Connecting…</span></span>
     </div>
   </header>
 
-  <p class="demo-note">
-    Step 3 slice: permission approvals and prompt submission from paired devices. Hook ingestion stays loopback-only.
-    State is in memory for this demo; never expose the remote port beyond loopback/Tailscale.
-  </p>
-
-  <div class="stats">
-    <div class="stat"><div class="label">Sessions</div><div class="value" id="stat-sessions">0</div></div>
-    <div class="stat"><div class="label">Running</div><div class="value" id="stat-running">0</div></div>
-    <div class="stat"><div class="label">Waiting</div><div class="value" id="stat-waiting">0</div></div>
-    <div class="stat"><div class="label">Pending</div><div class="value" id="stat-pending">0</div></div>
-  </div>
-
-  <section id="interactions-panel" class="panel" hidden>
-    <div class="panel-head"><h2>Pending permissions</h2><span id="interactions-count"></span></div>
-    <div id="interactions"></div>
-  </section>
-
-  <section id="pair-panel" class="panel" hidden>
-    <div class="panel-head"><h2>Pair a phone</h2><span>Local workstation only</span></div>
-    <div class="pair-box">
-      <button id="create-code-btn" class="btn" type="button">Create pairing code</button>
-      <span id="pair-code-display" class="pair-code" hidden></span>
-      <span id="pair-code-expiry" class="hint"></span>
-    </div>
-    <div id="devices" class="devices"></div>
-  </section>
-
-  <div class="grid" style="margin-top:16px">
-    <section class="panel">
-      <div class="panel-head"><h2>Sessions</h2><input id="session-search" class="search-input" type="search" placeholder="Search sessions" autocomplete="off"><span id="sessions-count"></span><button id="new-session-btn" class="btn small primary" type="button">New session</button></div>
-      <div id="new-session-form" class="pair-box" hidden style="margin-bottom:12px">
-        <select id="new-session-project" class="search-input"></select>
-        <textarea id="new-session-prompt" rows="3" placeholder="First prompt for the new session…" style="width:100%;margin-top:6px"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button id="new-session-submit" class="btn primary" type="button">Create session</button>
-          <button id="new-session-cancel" class="btn" type="button">Cancel</button>
+  <main id="dashboard-view">
+    <div class="dashboard-grid">
+      <div class="main-col">
+        <div class="stats-row">
+          <div class="card stat-card"><div class="label" id="stat-sessions-label">Sessions</div><div class="value" id="stat-sessions">0</div></div>
+          <div class="card stat-card"><div class="label">Running</div><div class="value" id="stat-running">0</div></div>
+          <div class="card stat-card"><div class="label">Waiting</div><div class="value" id="stat-waiting">0</div></div>
+          <div class="card stat-card"><div class="label" id="stat-pending-label">Pending</div><div class="value" id="stat-pending">0</div></div>
         </div>
-        <div id="new-session-error" class="inline-error"></div>
+        <button id="pending-callout" class="pending-callout" type="button" hidden></button>
+        <div class="sessions-toolbar">
+          <button id="new-session-btn" class="btn tonal" type="button"><span data-icon="add" data-icon-size="18"></span>New session</button>
+        </div>
+        <div class="search-field">
+          <span data-icon="search" data-icon-size="20"></span>
+          <input id="session-search" type="search" placeholder="Search sessions" autocomplete="off" aria-label="Search sessions">
+          <button id="session-search-clear" class="icon-btn" type="button" title="Clear search" hidden><span data-icon="close" data-icon-size="18"></span></button>
+        </div>
+        <div class="chips" id="session-filters"></div>
+        <div id="background-error" style="margin-top:10px"></div>
+        <div id="sessions-list" class="sessions-list"></div>
       </div>
-      <div id="sessions"></div>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><h2>Live events</h2><span id="events-count"></span></div>
-      <div id="events" class="events"></div>
-    </section>
-  </div>
+      <aside class="side-col">
+        <section id="interactions-panel" class="card panel" hidden>
+          <div class="panel-head"><h2>Pending permissions</h2><span class="count" id="interactions-count"></span></div>
+          <div id="interactions"></div>
+        </section>
+        <section class="card panel">
+          <div class="panel-head"><h2>Live events</h2><span class="count" id="events-count"></span></div>
+          <div id="events" class="events"></div>
+        </section>
+        <section id="pair-panel" class="card panel" hidden>
+          <div class="panel-head"><h2>Pair a device</h2><span class="count">Local workstation only</span></div>
+          <div class="pair-box">
+            <button id="create-code-btn" class="btn" type="button">Create pairing code</button>
+            <span id="pair-code-display" class="pair-code" hidden></span>
+            <span id="pair-code-expiry" class="hint"></span>
+          </div>
+          <div id="devices" class="devices"></div>
+        </section>
+      </aside>
+    </div>
+    <footer>Claude Remote Control · independent open-source project, not affiliated with Anthropic</footer>
+  </main>
 
-  <footer>Claude Remote Control · independent open-source project, not affiliated with Anthropic</footer>
+  <main id="session-view" class="session-view" hidden>
+    <header class="session-header" id="session-header"></header>
+    <div class="conversation-pane" id="conversation-pane">
+      <div class="conversation-messages" id="conversation-messages"></div>
+    </div>
+    <div class="composer-dock">
+      <div id="composer-error"></div>
+      <div id="staged-attachments" class="staged-row" hidden></div>
+      <div class="composer-field">
+        <button id="attach-btn" class="icon-btn" type="button" title="Attach photo or file"><span data-icon="attach" data-icon-size="20"></span></button>
+        <textarea id="session-composer" rows="1" placeholder="Send a prompt to this session…" aria-label="Send a prompt"></textarea>
+        <button id="send-btn" class="btn primary send-btn" type="button"><span data-icon="send" data-icon-size="16"></span><span id="send-label">Send</span></button>
+      </div>
+      <div class="composer-hint">Draft is kept locally. Delivery is confirmed by Claude Code hooks; uncertain prompts are never auto-resent.</div>
+      <input id="attachment-input" type="file" multiple hidden>
+    </div>
+  </main>
 </div>
+
+<div id="sheet-layer" class="sheet-layer" hidden></div>
+<div id="confirm-layer" class="sheet-layer" style="z-index:90" hidden></div>
+<div id="lightbox" class="lightbox" hidden></div>
+<div id="toast-wrap" class="toast-wrap"></div>
 
 <script>
 (function () {
   "use strict";
+
+  const ICONS = {
+    add: '<path d="M12 5v14M5 12h14"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    folder: '<path d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+    chevronDown: '<path d="M6 9l6 6 6-6"/>',
+    chevronRight: '<path d="M9 6l6 6-6 6"/>',
+    arrowBack: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    notifications: '<path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+    notificationsOff: '<path d="M3 3l18 18M18 8a6 6 0 00-9.5-4.9M6 8c0 7-3 7-3 9h12M10 21h4"/>',
+    archive: '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 001 1h12a1 1 0 001-1V8M10 12h4"/>',
+    attach: '<path d="M21 11l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/>',
+    send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+    autoAwesome: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+    build: '<path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+    error: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/>',
+    psychology: '<path d="M12 3a5 5 0 00-5 5c0 1.5.7 2.8 1.7 3.7A5 5 0 0012 21a5 5 0 003.3-9.3A5 5 0 0012 3zM12 8v6"/>',
+    accountTree: '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v3a2 2 0 002 2h8a2 2 0 002-2V7M12 12v5"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
+    description: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>',
+    download: '<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>',
+    check: '<path d="M5 12l5 5L20 7"/>',
+    block: '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
+    refresh: '<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 1.5-2.5 3M12 17h.01"/>',
+    rule: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h4"/>',
+    warning: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+    cloudOff: '<path d="M4 15a4 4 0 014-4 5.5 5.5 0 0110.5 1.5A3.5 3.5 0 0118 19H6M3 3l18 18"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    terminal: '<path d="M4 6l6 6-6 6M12 18h8"/>'
+  };
+  function icon(name, cls) {
+    const body = ICONS[name] || ICONS.info;
+    return `<svg class="ico ${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  }
+  function hydrateIcons(root) {
+    (root || document).querySelectorAll("[data-icon]").forEach((el) => {
+      const size = el.dataset.iconSize || "20";
+      el.innerHTML = icon(el.dataset.icon, size === "16" ? "sm" : size === "14" ? "xs" : "");
+    });
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (value) => String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  const cssEscape = (value) => (window.CSS && CSS.escape) ? CSS.escape(value) : String(value).replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+  const intOf = (v, fallback) => {
+    if (typeof v === "number" && isFinite(v)) return Math.trunc(v);
+    if (typeof v === "string" && /^-?\d+$/.test(v)) return parseInt(v, 10);
+    return fallback || 0;
+  };
+
   const state = {
     auth: null,
     sessions: [],
@@ -278,38 +664,108 @@
     seen: new Set(),
     interactions: [],
     prompts: {},
-    drafts: {},
-    devices: [],
-    pairChallenge: null,
-    busy: new Set(),
-    errors: {},
-    es: null,
+    eventsTimer: null,
     refreshTimer: null,
     promptTimers: {},
     expiryRefreshPending: false,
-    sessionSearch: ""
+    sessionSearch: "",
+    sessionFilter: "all",
+    collapsedFolders: new Set(),
+    view: "dashboard",
+    openSessionId: null,
+    conv: null,
+    convPoll: null,
+    convDeltaInFlight: false,
+    detailRefreshTimer: null,
+    expanded: new Set(),
+    questionDrafts: {},
+    questionErrors: {},
+    busy: new Set(),
+    errors: {},
+    drafts: {},
+    staged: [],
+    stagedSeq: 1,
+    sending: false,
+    notifications: { sessions: {}, settings: null },
+    backgroundError: null,
+    devices: [],
+    pairChallenge: null,
+    es: null,
+    groupActivity: true,
+    scrollInitial: true
   };
-  const $ = (id) => document.getElementById(id);
-  const esc = (value) => String(value == null ? "" : value)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  const cssEscape = (value) => (window.CSS && CSS.escape) ? CSS.escape(value) : String(value).replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+  try { state.groupActivity = localStorage.getItem("crc_group_activity_v1") !== "0"; } catch (_) {}
+  const filters = [
+    ["all", "All"], ["running", "Running"], ["waiting", "Waiting"],
+    ["completed", "Completed"], ["failed", "Failed"]
+  ];
 
   function fmtTime(ms) {
     const diff = Math.max(0, Date.now() - ms);
     if (diff < 60000) return Math.floor(diff / 1000) + "s ago";
     if (diff < 3600000) return Math.floor(diff / 60000) + "m ago";
-    return new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    if (diff < 86400000) return Math.floor(diff / 3600000) + "h ago";
+    if (diff < 604800000) return Math.floor(diff / 86400000) + "d ago";
+    const d = new Date(ms);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
   function absTime(ms) { return new Date(ms).toLocaleString(); }
   function fmtRemaining(ms) {
     const diff = ms - Date.now();
     if (diff <= 0) return "expired";
     const s = Math.ceil(diff / 1000);
-    return s + "s left";
+    if (s < 60) return s + "s left";
+    if (s < 3600) return Math.floor(s / 60) + "m " + (s % 60) + "s left";
+    return Math.floor(s / 3600) + "h " + (Math.floor(s / 60) % 60) + "m left";
   }
-  function stateLabel(s) { return String(s || "unknown").replace(/_/g, " "); }
-  function stateClass(s) { return String(s || "unknown").toLowerCase(); }
+  function fmtBytes(bytes) {
+    const n = intOf(bytes, 0);
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    return (n / (1024 * 1024)).toFixed(1) + " MB";
+  }
+  function stateLabel(s) {
+    const map = {
+      STARTING: "STARTING", IDLE: "IDLE", RUNNING: "RUNNING",
+      WAITING_FOR_PERMISSION: "WAITING FOR PERMISSION",
+      WAITING_FOR_USER_INPUT: "WAITING FOR INPUT",
+      WAITING_FOR_PLAN_APPROVAL: "WAITING FOR PLAN",
+      COMPLETED: "COMPLETED", FAILED: "FAILED", INTERRUPTED: "INTERRUPTED",
+      DISCONNECTED: "DISCONNECTED", CLOSED: "CLOSED", UNKNOWN: "UNKNOWN"
+    };
+    const key = String(s || "UNKNOWN").toUpperCase();
+    return map[key] || key.replace(/_/g, " ");
+  }
+  function stateTone(s) {
+    const key = String(s || "").toUpperCase();
+    if (key === "RUNNING") return "tone-info";
+    if (key.startsWith("WAITING_")) return "tone-warning";
+    if (key === "COMPLETED" || key === "IDLE") return "tone-success";
+    if (key === "FAILED" || key === "INTERRUPTED" || key === "DISCONNECTED") return "tone-danger";
+    return "tone-neutral";
+  }
+  function promptTone(s) {
+    const key = String(s || "").toUpperCase();
+    if (key === "QUEUED" || key === "SENDING") return "tone-info";
+    if (key === "SUBMITTED" || key === "DELIVERY_UNCERTAIN") return "tone-warning";
+    if (key === "CONFIRMED") return "tone-success";
+    if (key === "FAILED") return "tone-danger";
+    return "tone-neutral";
+  }
+  function promptLabel(s) {
+    const key = String(s || "DELIVERY_UNCERTAIN").toUpperCase();
+    return key === "DELIVERY_UNCERTAIN" ? "DELIVERY UNCERTAIN" : key;
+  }
+  function displayName(s) {
+    if (s.title && s.title.trim()) return s.title.trim();
+    if (s.project && s.project.trim()) return s.project.trim();
+    return s.id || "";
+  }
+  function shortId(id) { return String(id || "").slice(0, 8); }
+  function normalizeText(v) { return String(v || "").split(/\s+/).filter(Boolean).join(" "); }
+  function statusBadge(label, tone, extraCls) {
+    return `<span class="status-badge ${tone} ${extraCls || ""}">${esc(label)}</span>`;
+  }
 
   async function api(path, options) {
     const opts = Object.assign({ credentials: "same-origin", cache: "no-store" }, options || {});
@@ -320,29 +776,92 @@
     }
     return res;
   }
+  async function apiJson(path, options) {
+    const res = await api(path, options);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.message || ("Request failed (" + res.status + ")"));
+      err.code = data.error || "";
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+  function jsonHeaders() { return { "content-type": "application/json" }; }
 
+  function toast(message) {
+    const wrap = $("toast-wrap");
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = message;
+    wrap.appendChild(el);
+    setTimeout(() => { el.remove(); }, 3600);
+  }
+
+  function openSheet(html) {
+    const layer = $("sheet-layer");
+    layer.innerHTML = `<div class="sheet-backdrop" data-close-sheet></div><div class="sheet" role="dialog" aria-modal="true" tabindex="-1">${html}</div>`;
+    layer.hidden = false;
+    document.body.style.overflow = "hidden";
+    hydrateIcons(layer);
+    const sheet = layer.querySelector(".sheet");
+    if (sheet) sheet.focus();
+  }
+  function closeSheet() {
+    const layer = $("sheet-layer");
+    layer.hidden = true;
+    layer.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+  function confirmDialog({ title, message, confirmLabel, danger, html }) {
+    return new Promise((resolve) => {
+      const layer = $("confirm-layer");
+      layer.innerHTML = `<div class="sheet-backdrop" data-confirm-cancel></div><div class="sheet" role="alertdialog" aria-modal="true" tabindex="-1">
+        <div class="sheet-head"><div class="sheet-title">${esc(title)}</div></div>
+        <div style="font-size:13.5px;color:var(--text-secondary)" id="confirm-msg">${html || esc(message || "")}</div>
+        <div class="sheet-actions">
+          <button class="btn text" type="button" id="confirm-cancel">Cancel</button>
+          <button class="btn ${danger ? "danger" : "primary"}" type="button" id="confirm-ok">${esc(confirmLabel || "Confirm")}</button>
+        </div></div>`;
+      layer.hidden = false;
+      hydrateIcons(layer);
+      let done = false;
+      const finish = (value) => {
+        if (done) return;
+        done = true;
+        layer.hidden = true;
+        layer.innerHTML = "";
+        resolve(value);
+      };
+      $("confirm-cancel").addEventListener("click", () => finish(false));
+      $("confirm-ok").addEventListener("click", () => finish(true));
+      const back = layer.querySelector(".sheet-backdrop");
+      if (back) back.addEventListener("click", () => finish(false));
+    });
+  }
+
+  // ----- Pairing/auth -----
   function showPairing() {
     if (state.es) { try { state.es.close(); } catch (_) {} state.es = null; }
+    stopConversationPolling();
     state.auth = null;
     $("app-view").hidden = true;
     $("pair-view").hidden = false;
     $("pair-error").textContent = "";
     $("pair-code").focus();
   }
-
   function showApp() {
     $("pair-view").hidden = true;
     $("app-view").hidden = false;
     if (state.auth) {
       const chip = $("device-chip");
       chip.hidden = false;
-      chip.textContent = state.auth.local ? "Local workstation" : state.auth.device_name;
+      chip.textContent = state.auth.local ? "Local workstation" : (state.auth.device_name || "Paired device");
       $("unpair-btn").hidden = !!state.auth.local;
       $("pair-panel").hidden = !state.auth.local;
+      $("brand-sub").textContent = state.auth.local ? "Local workstation" : (state.auth.device_name || "");
     }
   }
-
-  // ----- Pairing screen -----
   async function submitPairing() {
     const code = $("pair-code").value.trim();
     const name = $("pair-name").value.trim() || "Android phone";
@@ -352,22 +871,18 @@
     errEl.textContent = "";
     try {
       const res = await fetch("/api/v1/pair/complete", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "content-type": "application/json" },
+        method: "POST", credentials: "same-origin", headers: jsonHeaders(),
         body: JSON.stringify({ code: code, device_name: name })
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        errEl.textContent = data.message || "Pairing failed (" + res.status + ").";
-        return;
-      }
+      if (!res.ok) { errEl.textContent = data.message || ("Pairing failed (" + res.status + ")."); return; }
       const statusRes = await fetch("/api/v1/auth/status", { credentials: "same-origin", cache: "no-store" });
       if (!statusRes.ok) { errEl.textContent = "Paired, but authentication failed. Reload and try again."; return; }
       state.auth = await statusRes.json();
       showApp();
       await refreshAll();
       connectEvents();
+      routeFromLocation();
     } catch (_) {
       errEl.textContent = "Network error while pairing.";
     } finally {
@@ -378,83 +893,1379 @@
   // ----- Data fetching -----
   async function refreshSessions() {
     try {
-      const res = await api("/api/v1/sessions");
-      if (!res.ok) return;
-      const data = await res.json();
+      const data = await apiJson("/api/v1/sessions");
       if (Array.isArray(data.sessions)) {
         state.sessions = data.sessions;
-        renderSessions();
-        const missing = state.sessions.filter(s => !state.prompts[s.id]);
-        missing.forEach(s => refreshPrompts(s.id));
+        state.backgroundError = null;
+        if (state.view === "dashboard") renderDashboard();
+        else renderSessionHeader();
       }
-    } catch (_) {}
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      state.backgroundError = error && error.message ? error.message : "Could not refresh sessions.";
+      if (!state.backgroundError.includes("Request failed")) renderDashboard();
+    }
   }
-
   async function refreshInteractions() {
     try {
-      const res = await api("/api/v1/interactions?status=pending");
-      if (!res.ok) return;
-      const data = await res.json();
+      const data = await apiJson("/api/v1/interactions?status=pending");
       state.interactions = Array.isArray(data.interactions) ? data.interactions : [];
       renderInteractions();
-      renderSessions();
-      updateStats();
+      if (state.view === "dashboard") renderDashboard();
+      else { renderSessionHeader(); renderConversation(); }
     } catch (_) {}
   }
-
   async function refreshPrompts(sessionId) {
     try {
-      const res = await api("/api/v1/sessions/" + encodeURIComponent(sessionId) + "/prompts");
-      if (!res.ok) return;
-      const data = await res.json();
+      const data = await apiJson("/api/v1/sessions/" + encodeURIComponent(sessionId) + "/prompts");
       state.prompts[sessionId] = Array.isArray(data.prompts) ? data.prompts : [];
-      renderSessions();
+      if (state.view === "session" && state.openSessionId === sessionId) renderConversation();
     } catch (_) {}
   }
-
   async function refreshDevices() {
     if (!state.auth || !state.auth.local) return;
     try {
-      const res = await api("/api/v1/devices");
-      if (!res.ok) return;
-      const data = await res.json();
+      const data = await apiJson("/api/v1/devices");
       state.devices = Array.isArray(data.devices) ? data.devices : [];
       renderDevices();
     } catch (_) {}
   }
-
   async function refreshAll() {
     await refreshSessions();
-    await Promise.all([refreshInteractions(), refreshDevices()]);
+    await Promise.all([refreshInteractions(), refreshDevices(), refreshNotificationSettings()]);
   }
-
+  async function refreshNotificationSettings() {
+    try {
+      const data = await apiJson("/api/v1/notifications/settings");
+      state.notifications.settings = data.settings || null;
+      const sessions = Array.isArray(data.sessions) ? data.sessions : [];
+      state.notifications.sessions = {};
+      for (const item of sessions) if (item && item.session_id) state.notifications.sessions[item.session_id] = item;
+      if (state.view === "session") renderSessionHeader();
+    } catch (_) {}
+  }
   function scheduleRefresh(sessionId) {
     if (sessionId) {
       clearTimeout(state.promptTimers[sessionId]);
       state.promptTimers[sessionId] = setTimeout(() => {
         delete state.promptTimers[sessionId];
         refreshPrompts(sessionId);
-      }, 150);
+      }, 180);
     }
     if (!state.refreshTimer) {
       state.refreshTimer = setTimeout(() => {
         state.refreshTimer = null;
         refreshSessions();
         refreshInteractions();
-      }, 120);
+      }, 140);
+    }
+  }
+  function scheduleOpenSessionRefresh() {
+    if (!state.openSessionId) return;
+    clearTimeout(state.detailRefreshTimer);
+    state.detailRefreshTimer = setTimeout(() => {
+      refreshPrompts(state.openSessionId);
+      pollConversation();
+    }, 160);
+  }
+
+  // ----- Dashboard -----
+  function folderNameFor(session) {
+    const project = String(session.project || "").trim();
+    if (project) return project;
+    const parts = String(session.cwd || "").trim().replace(/\\/g, "/").split("/").filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : "Other";
+  }
+  function folderSlug(value) {
+    const slug = String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return slug || "other";
+  }
+  function groupSessionsByFolder(sessions) {
+    const groups = new Map();
+    for (const session of sessions) {
+      const name = folderNameFor(session);
+      const id = name.toLowerCase();
+      if (!groups.has(id)) groups.set(id, { id, slug: folderSlug(name), name, sessions: [] });
+      groups.get(id).sessions.push(session);
+    }
+    const result = Array.from(groups.values());
+    for (const group of result) {
+      group.sessions.sort((a, b) => (b.last_activity || 0) - (a.last_activity || 0) || String(a.id).localeCompare(String(b.id)));
+    }
+    result.sort((a, b) => (b.sessions[0].last_activity || 0) - (a.sessions[0].last_activity || 0) ||
+      a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+    return result;
+  }
+  function matchesFilter(session, filter) {
+    const s = String(session.state || "").toUpperCase();
+    if (filter === "all") return true;
+    if (filter === "running") return s === "RUNNING";
+    if (filter === "waiting") return s.startsWith("WAITING_");
+    if (filter === "completed") return s === "COMPLETED" || s === "IDLE";
+    if (filter === "failed") return s === "FAILED" || s === "INTERRUPTED" || s === "DISCONNECTED";
+    return true;
+  }
+  function filteredSessions() {
+    const q = state.sessionSearch.trim().toLowerCase();
+    return state.sessions.filter((s) => {
+      if (!matchesFilter(s, state.sessionFilter)) return false;
+      if (!q) return true;
+      return [displayName(s), s.title, s.project, s.cwd, s.id].some((v) => String(v || "").toLowerCase().includes(q));
+    });
+  }
+  function renderDashboard() {
+    const total = state.sessions.length;
+    const running = state.sessions.filter((s) => String(s.state || "").toUpperCase() === "RUNNING").length;
+    const waiting = state.sessions.filter((s) => String(s.state || "").toUpperCase().startsWith("WAITING_")).length;
+    const pending = state.interactions.length;
+    $("stat-sessions").textContent = String(total);
+    $("stat-running").textContent = String(running);
+    $("stat-waiting").textContent = String(waiting);
+    $("stat-pending").textContent = String(pending);
+    $("stat-pending-label").classList.toggle("highlight", pending > 0);
+    $("stat-pending").classList.toggle("highlight", pending > 0);
+    const callout = $("pending-callout");
+    callout.hidden = pending === 0;
+    if (pending > 0) {
+      callout.innerHTML = `${icon("warning")}<span>${pending} permission request${pending === 1 ? "" : "s"} waiting for your decision</span>${icon("chevronRight")}`;
+    }
+    $("session-search-clear").hidden = !state.sessionSearch;
+    $("background-error").innerHTML = state.backgroundError
+      ? `<div class="error-banner">${icon("error", "sm")}<span>${esc(state.backgroundError)}</span></div>` : "";
+    $("session-filters").innerHTML = filters.map(([value, label]) =>
+      `<button class="chip ${state.sessionFilter === value ? "selected" : ""}" type="button" data-filter="${value}">${esc(label)}</button>`
+    ).join("");
+    const visible = filteredSessions();
+    const list = $("sessions-list");
+    if (!total) {
+      list.innerHTML = `<div class="empty-state">${icon("terminal")}<div class="title">No sessions yet</div><div class="msg">Start a Claude Code session on the workstation with hooks active.</div></div>`;
+      return;
+    }
+    if (!visible.length) {
+      const searching = state.sessionSearch.trim().length > 0;
+      list.innerHTML = `<div class="empty-state">${icon("terminal")}<div class="title">${searching ? "No sessions match your search" : "No sessions match this filter"}</div>${searching ? '<div class="msg">Try a different name, project, path, or session ID.</div>' : ""}</div>`;
+      return;
+    }
+    const groups = groupSessionsByFolder(visible);
+    list.innerHTML = groups.map((folder) => {
+      const collapsed = state.collapsedFolders.has(folder.id);
+      const cards = collapsed ? "" : `<div class="folder-sessions">${folder.sessions.map(renderSessionCard).join("")}</div>`;
+      return `<section class="folder-group">
+        <div class="card folder-card">
+          <button class="folder-head" type="button" data-toggle-folder="${esc(folder.id)}" aria-expanded="${!collapsed}">
+            ${icon("folder", "folder")}
+            <span class="folder-name">${esc(folder.name)}</span>
+            <span class="folder-count">${folder.sessions.length}</span>
+            ${icon("chevronDown", "chev " + (collapsed ? "" : "open"))}
+          </button>
+        </div>
+        ${cards}
+      </section>`;
+    }).join("");
+  }
+  function renderSessionCard(s) {
+    const pending = state.interactions.some((i) => i.session_id === s.id && i.status === "PENDING");
+    const name = displayName(s);
+    return `<article class="card session-card" data-open-session="${esc(s.id)}" tabindex="0" role="button" aria-label="Open session ${esc(name)}">
+      <div class="head">
+        <div class="title">${esc(name)}</div>
+        ${statusBadge(stateLabel(s.state), stateTone(s.state))}
+      </div>
+      ${s.cwd ? `<div class="cwd">${esc(s.cwd)}</div>` : ""}
+      ${pending ? `<div class="permission-line">${statusBadge("PERMISSION NEEDED", "tone-warning", "no-dot")}</div>` : ""}
+      ${s.current_tool ? `<div class="tool-line">Tool: ${esc(s.current_tool)}</div>` : ""}
+      ${s.last_prompt ? `<div class="kv"><div class="k">Prompt</div><div class="v">${esc(s.last_prompt)}</div></div>` : ""}
+      ${s.last_assistant ? `<div class="kv"><div class="k">Latest response</div><div class="v">${esc(s.last_assistant)}</div></div>` : ""}
+      <div class="foot"><span>session ${esc(shortId(s.id))}</span><span title="${esc(absTime(s.last_activity))}">active ${esc(fmtTime(s.last_activity))}</span></div>
+    </article>`;
+  }
+
+  // ----- New session sheet -----
+  function openNewSessionSheet() {
+    openSheet(`
+      <div class="sheet-head">
+        <div style="flex:1">
+          <div class="sheet-title">New session</div>
+          <div class="sheet-sub">Choose a Claude Desktop project and send the first prompt.</div>
+        </div>
+        <button class="icon-btn" type="button" data-close-sheet title="Close">${icon("close")}</button>
+      </div>
+      <div id="ns-body"><div class="center-box"><span class="spinner"></span></div></div>`);
+    loadProjectsForSheet();
+  }
+  async function loadProjectsForSheet() {
+    const body = $("ns-body");
+    if (!body) return;
+    body.innerHTML = '<div class="center-box"><span class="spinner"></span></div>';
+    try {
+      const data = await apiJson("/api/v1/projects");
+      const projects = Array.isArray(data.projects) ? data.projects : [];
+      if (!projects.length) {
+        body.innerHTML = '<div class="empty-state"><div class="title">No Claude Desktop projects were found.</div></div><div class="sheet-actions"><button class="btn" type="button" id="ns-retry">Retry</button></div>';
+        $("ns-retry").addEventListener("click", loadProjectsForSheet);
+        return;
+      }
+      renderNewSessionForm(projects, "", "", null, false);
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      body.innerHTML = `<div class="error-banner">${icon("error", "sm")}<span>${esc(error && error.message ? error.message : "Could not load Claude Desktop projects.")}</span></div>
+        <div class="sheet-actions"><button class="btn" type="button" id="ns-retry">Retry</button></div>`;
+      $("ns-retry").addEventListener("click", loadProjectsForSheet);
+    }
+  }
+  function renderNewSessionForm(projects, selected, prompt, error, busy) {
+    const body = $("ns-body");
+    if (!body) return;
+    body.innerHTML = `
+      <div class="field"><label for="ns-project">Project</label>
+        <select id="ns-project" ${busy ? "disabled" : ""}>${projects.map((p) => `<option value="${esc(p)}" ${p === selected ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>
+      </div>
+      <div class="field" style="margin-top:10px"><label for="ns-prompt">First prompt</label>
+        <textarea id="ns-prompt" ${busy ? "disabled" : ""} maxlength="100000" placeholder="Describe the task…">${esc(prompt)}</textarea>
+      </div>
+      ${error ? `<div class="error-banner" style="margin-top:10px">${icon("error", "sm")}<span>${esc(error)}</span></div>` : ""}
+      <button class="btn primary block" type="button" id="ns-submit" ${busy ? "disabled" : ""} style="margin-top:12px">
+        ${busy ? '<span class="spinner sm"></span>Creating…' : icon("send", "sm") + "Create session"}
+      </button>`;
+    $("ns-submit").addEventListener("click", () => submitNewSession(projects));
+  }
+  async function submitNewSession(projects) {
+    if (state.busy.has("create-session")) return;
+    const project = $("ns-project").value;
+    const prompt = $("ns-prompt").value.trim();
+    if (!project) { renderNewSessionForm(projects, project, $("ns-prompt").value, "Choose a project.", false); return; }
+    if (!prompt) { renderNewSessionForm(projects, project, $("ns-prompt").value, "Enter a first prompt.", false); return; }
+    const requestId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+    state.busy.add("create-session");
+    renderNewSessionForm(projects, project, $("ns-prompt").value, null, true);
+    try {
+      const res = await api("/api/v1/sessions", { method: "POST", headers: jsonHeaders(), body: JSON.stringify({ project, prompt, client_request_id: requestId }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        renderNewSessionForm(projects, project, $("ns-prompt").value, data.message || ("Create failed (" + res.status + ")"), false);
+        return;
+      }
+      closeSheet();
+      await refreshAll();
+      if (data.status === "created" && data.session) {
+        openSession(data.session.id);
+      } else {
+        toast(data.detail && data.detail.trim() ? data.detail.trim() : "Session creation submitted; it will appear when hooks report it.");
+      }
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      renderNewSessionForm(projects, project, $("ns-prompt").value, "Network error; session creation was not confirmed.", false);
+    } finally {
+      state.busy.delete("create-session");
     }
   }
 
-  // ----- Rendering -----
-  function updateStats() {
-    $("stat-sessions").textContent = String(state.sessions.length);
-    $("stat-running").textContent = String(state.sessions.filter(s => s.state === "RUNNING").length);
-    $("stat-waiting").textContent = String(state.sessions.filter(s => String(s.state || "").startsWith("WAITING_")).length);
-    $("stat-pending").textContent = String(state.interactions.length);
+  // ----- Session view/routing -----
+  function openSession(sessionId, fromRoute) {
+    if (!sessionId) return;
+    if (!fromRoute) {
+      history.pushState({ session: sessionId }, "", "#session/" + encodeURIComponent(sessionId));
+    }
+    state.view = "session";
+    state.openSessionId = sessionId;
+    state.expanded = new Set();
+    state.questionDrafts = {};
+    state.questionErrors = {};
+    state.staged = [];
+    state.sending = false;
+    state.conv = {
+      sessionId, items: [], available: true, loaded: false, loading: true,
+      loadingOlder: false, hasMore: false, beforeCursor: null, afterCursor: null,
+      error: null
+    };
+    state.scrollInitial = true;
+    $("dashboard-view").hidden = true;
+    $("session-view").hidden = false;
+    document.body.classList.add("in-session");
+    renderSessionHeader();
+    renderConversation();
+    renderStaged();
+    loadDraft(sessionId);
+    refreshPrompts(sessionId);
+    loadConversation(sessionId);
+    startConversationPolling();
+  }
+  function closeSession(fromRoute) {
+    if (!state.openSessionId && state.view === "dashboard") return;
+    if (!fromRoute) {
+      if (history.state && history.state.session) {
+        history.back();
+        return;
+      }
+      history.pushState({}, "", location.pathname + location.search);
+    }
+    stopConversationPolling();
+    state.view = "dashboard";
+    state.openSessionId = null;
+    state.conv = null;
+    state.staged = [];
+    $("session-view").hidden = true;
+    $("dashboard-view").hidden = false;
+    document.body.classList.remove("in-session");
+    renderDashboard();
+    refreshInteractions();
+    refreshSessions();
+  }
+  function routeFromLocation() {
+    const match = location.hash.match(/^#session\/(.+)$/);
+    if (match) {
+      let id = match[1];
+      try { id = decodeURIComponent(id); } catch (_) {}
+      if (state.sessions.some((s) => s.id === id)) openSession(id, true);
+      else {
+        openSession(id, true);
+        refreshSessions().then(() => {
+          if (state.view === "session" && !state.sessions.some((s) => s.id === id)) {
+            state.conv = { ...state.conv, loaded: true, loading: false, error: "Session not found" };
+            renderConversation();
+          }
+        });
+      }
+    } else if (state.view === "session") {
+      closeSession(true);
+    }
+  }
+  function currentSession() {
+    return state.sessions.find((s) => s.id === state.openSessionId) || null;
+  }
+  function renderSessionHeader() {
+    const id = state.openSessionId;
+    if (!id) return;
+    const session = currentSession();
+    const name = session ? displayName(session) : "Session";
+    const project = session && session.title && session.project && session.project !== session.title ? session.project : "";
+    const prefs = state.notifications.sessions[id] || { muted: false, reminders_enabled: true };
+    $("session-header").innerHTML = `
+      <button class="icon-btn" type="button" id="session-back-btn" title="Back">${icon("arrowBack")}</button>
+      <div class="session-title-block">
+        <div class="name">${esc(name)}</div>
+        ${project ? `<div class="project">${esc(project)}</div>` : ""}
+      </div>
+      <button class="icon-btn" type="button" data-session-action="info" title="Session info">${icon("info")}</button>
+      <button class="icon-btn" type="button" data-session-action="notifications" title="Session notifications">${icon(prefs.muted ? "notificationsOff" : "notifications")}</button>
+      <button class="icon-btn" type="button" data-session-action="archive" title="Archive session">${icon("archive")}</button>`;
+    const back = $("session-back-btn");
+    if (back) back.addEventListener("click", () => closeSession(false));
+    updateSendEnabled();
+  }
+  function showSessionInfo() {
+    const live = currentSession();
+    if (!live) return;
+    openSheet(`
+      <div class="sheet-head">
+        <div class="sheet-title" style="flex:1">Session info</div>
+        ${statusBadge(stateLabel(live.state), stateTone(live.state))}
+        <button class="icon-btn" type="button" data-close-sheet title="Close">${icon("close")}</button>
+      </div>
+      <div class="info-row"><div class="k">Name</div><div class="v">${esc(displayName(live))}</div></div>
+      <div class="info-row"><div class="k">Session</div><div class="v mono">${esc(live.id)}</div></div>
+      <div class="info-row"><div class="k">Directory</div><div class="v mono">${esc(live.cwd || "")}</div></div>
+      ${live.current_tool ? `<div class="info-row"><div class="k">Current tool</div><div class="v mono">${esc(live.current_tool)}</div></div>` : ""}
+      <div class="info-row"><div class="k">Last activity</div><div class="v">${esc(fmtTime(live.last_activity))}</div></div>`);
+  }
+  async function showSessionNotifications() {
+    const session = currentSession();
+    if (!session) return;
+    openSheet(`
+      <div class="sheet-head">
+        <div style="flex:1"><div class="sheet-title">Notifications for this session</div><div class="sheet-sub">${esc(displayName(session))}</div></div>
+        <button class="icon-btn" type="button" data-close-sheet title="Close">${icon("close")}</button>
+      </div>
+      <div id="notif-sheet-body"><div class="center-box"><span class="spinner"></span></div></div>`);
+    const body = $("notif-sheet-body");
+    try {
+      const data = await apiJson("/api/v1/notifications/settings");
+      state.notifications.settings = data.settings || null;
+      const sessions = Array.isArray(data.sessions) ? data.sessions : [];
+      state.notifications.sessions = {};
+      for (const item of sessions) if (item && item.session_id) state.notifications.sessions[item.session_id] = item;
+      renderSessionNotificationSheet();
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      body.innerHTML = `<div class="error-banner">${icon("error", "sm")}<span>${esc(error && error.message ? error.message : "Could not load notification settings.")}</span></div>`;
+    }
+  }
+  function renderSessionNotificationSheet() {
+    const body = $("notif-sheet-body");
+    if (!body) return;
+    const id = state.openSessionId;
+    const prefs = state.notifications.sessions[id] || { session_id: id, muted: false, reminders_enabled: true };
+    body.innerHTML = `
+      <div class="switch-row">
+        <div><div class="st">Mute notifications for this session</div><div class="ss">Suppresses all notifications, including permissions</div></div>
+        <button class="switch ${prefs.muted ? "on" : ""}" type="button" data-notif-toggle="muted" aria-pressed="${!!prefs.muted}"></button>
+      </div>
+      <div class="switch-row">
+        <div><div class="st">Permission reminders</div><div class="ss">Remind me if a permission request stays unanswered</div></div>
+        <button class="switch ${prefs.reminders_enabled && !prefs.muted ? "on" : ""}" type="button" data-notif-toggle="reminders" aria-pressed="${!!prefs.reminders_enabled}" ${prefs.muted ? "disabled" : ""}></button>
+      </div>
+      <div id="notif-error"></div>`;
+  }
+  async function toggleSessionNotification(kind) {
+    const id = state.openSessionId;
+    if (!id) return;
+    const current = state.notifications.sessions[id] || { session_id: id, muted: false, reminders_enabled: true };
+    const next = { muted: current.muted === true, reminders_enabled: current.reminders_enabled !== false };
+    if (kind === "muted") next.muted = !next.muted;
+    else next.reminders_enabled = !next.reminders_enabled;
+    try {
+      const data = await apiJson("/api/v1/sessions/" + encodeURIComponent(id) + "/notifications", {
+        method: "PUT", headers: jsonHeaders(),
+        body: JSON.stringify({ muted: next.muted, reminders_enabled: next.reminders_enabled })
+      });
+      if (data.session) state.notifications.sessions[id] = data.session;
+      renderSessionNotificationSheet();
+      renderSessionHeader();
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      const errEl = $("notif-error");
+      if (errEl) errEl.innerHTML = `<div class="error-banner" style="margin-top:8px">${icon("error", "sm")}<span>${esc(error && error.message ? error.message : "Could not update notifications.")}</span></div>`;
+    }
+  }
+  async function archiveOpenSession() {
+    const session = currentSession();
+    if (!session) return;
+    const confirmed = await confirmDialog({
+      title: "Archive session?",
+      message: `This archives "${displayName(session)}" in Claude Desktop and removes it from remote lists.`,
+      confirmLabel: "Archive", danger: true
+    });
+    if (!confirmed) return;
+    try {
+      const data = await apiJson("/api/v1/sessions/" + encodeURIComponent(session.id) + "/archive", { method: "POST" });
+      state.sessions = state.sessions.filter((s) => s.id !== session.id);
+      closeSession(false);
+      toast("Session archived");
+      refreshSessions();
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      toast(error && error.message ? error.message : "Could not archive the session");
+    }
   }
 
+  // ----- Conversation data -----
+  function startConversationPolling() {
+    stopConversationPolling();
+    state.convPoll = setInterval(() => {
+      if (state.view !== "session" || !state.openSessionId) return;
+      pollConversation();
+    }, 1500);
+  }
+  function stopConversationPolling() {
+    if (state.convPoll) { clearInterval(state.convPoll); state.convPoll = null; }
+  }
+  async function loadConversation(sessionId) {
+    const reqId = sessionId;
+    try {
+      const data = await apiJson("/api/v1/sessions/" + encodeURIComponent(sessionId) + "/conversation?limit=50");
+      if (state.openSessionId !== reqId || !state.conv) return;
+      state.conv = {
+        sessionId,
+        items: Array.isArray(data.items) ? data.items : [],
+        available: data.available !== false,
+        loaded: true, loading: false, loadingOlder: false,
+        hasMore: data.has_more === true,
+        beforeCursor: data.before_cursor || null,
+        afterCursor: data.after_cursor || null,
+        error: null
+      };
+      state.scrollInitial = true;
+      renderConversation();
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      if (state.openSessionId !== reqId || !state.conv) return;
+      state.conv = { ...state.conv, loading: false, loadingOlder: false, error: error && error.message ? error.message : "Could not load the conversation." };
+      renderConversation();
+    }
+  }
+  function mergeConversationItems(existing, incoming) {
+    if (!incoming || !incoming.length) return existing;
+    const merged = existing.slice();
+    const indexById = new Map();
+    merged.forEach((item, index) => indexById.set(item.id, index));
+    for (const item of incoming) {
+      const index = indexById.get(item.id);
+      if (index != null) merged[index] = item;
+      else { indexById.set(item.id, merged.length); merged.push(item); }
+    }
+    return merged;
+  }
+  async function pollConversation() {
+    if (state.view !== "session" || !state.conv || !state.conv.loaded || state.convDeltaInFlight) return;
+    const conv = state.conv;
+    const id = conv.sessionId;
+    if (!conv.available) { loadConversation(id); return; }
+    if (!conv.afterCursor) return;
+    state.convDeltaInFlight = true;
+    try {
+      let cursor = conv.afterCursor;
+      for (let pageIndex = 0; pageIndex < 20 && cursor; pageIndex++) {
+        const data = await apiJson("/api/v1/sessions/" + encodeURIComponent(id) + "/conversation?limit=50&after=" + encodeURIComponent(cursor));
+        const current = state.conv;
+        if (!current || current.sessionId !== id || !current.loaded || current.afterCursor !== cursor) return;
+        const merged = mergeConversationItems(current.items, Array.isArray(data.items) ? data.items : []);
+        const nextCursor = data.after_cursor || current.afterCursor;
+        const changed = merged !== current.items || merged.length !== current.items.length ||
+          (current.error != null);
+        state.conv = { ...current, items: merged, available: data.available !== false, afterCursor: nextCursor, error: null };
+        if (changed) renderConversation();
+        const next = data.has_more ? data.after_cursor : null;
+        if (!next || next === cursor) break;
+        cursor = next;
+      }
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      if (error && (error.code === "cursor_stale" || error.status === 409)) { await loadConversation(id); }
+    } finally {
+      state.convDeltaInFlight = false;
+    }
+  }
+  async function loadOlderConversation() {
+    const conv = state.conv;
+    if (!conv || !conv.loaded || conv.loading || conv.loadingOlder || !conv.hasMore || !conv.beforeCursor) return;
+    const cursor = conv.beforeCursor;
+    state.conv = { ...conv, loadingOlder: true };
+    renderConversation();
+    try {
+      const data = await apiJson("/api/v1/sessions/" + encodeURIComponent(conv.sessionId) + "/conversation?limit=50&before=" + encodeURIComponent(cursor));
+      const current = state.conv;
+      if (!current || current.beforeCursor !== cursor) return;
+      const existingIds = new Set(current.items.map((i) => i.id));
+      const older = (Array.isArray(data.items) ? data.items : []).filter((i) => !existingIds.has(i.id));
+      state.conv = {
+        ...current, items: [...older, ...current.items], hasMore: data.has_more === true,
+        beforeCursor: data.before_cursor || null, loadingOlder: false, error: null
+      };
+      const pane = $("conversation-pane");
+      const prevHeight = pane ? pane.scrollHeight : 0;
+      renderConversation(true);
+      if (pane) pane.scrollTop = pane.scrollHeight - prevHeight;
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      if (error && (error.code === "cursor_stale" || error.status === 409)) { loadConversation(conv.sessionId); return; }
+      if (state.conv) state.conv = { ...state.conv, loadingOlder: false };
+      renderConversation();
+    }
+  }
+
+  // ----- Merge/timeline logic (port mobile) -----
+  function itemIsUser(item) { return item && item.kind === "user_message"; }
+  function itemIsAssistant(item) { return item && item.kind === "assistant_message"; }
+  function itemIsToolResult(item) { return item && item.kind === "tool_result"; }
+  function itemPlainText(item) {
+    return (item.blocks || []).filter((b) => b.type === "text" && b.text).map((b) => b.text).join("\n");
+  }
+  function buildConversationEntries(items, prompts, sessionId) {
+    const sortedPrompts = (prompts || []).filter((p) => !sessionId || !p.session_id || p.session_id === sessionId)
+      .slice().sort((a, b) => (a.created_at || 0) - (b.created_at || 0));
+    const usedPromptIds = new Set();
+    const attachedToolUseIds = new Set();
+    for (const item of items) {
+      if (!itemIsAssistant(item)) continue;
+      for (const block of (item.blocks || [])) {
+        if (block.type === "tool_use" && block.id) attachedToolUseIds.add(block.id);
+      }
+    }
+    const entries = [];
+    for (const item of items) {
+      if (itemIsToolResult(item) && item.tool_use_id && attachedToolUseIds.has(item.tool_use_id)) continue;
+      let matched = null;
+      if (itemIsUser(item)) {
+        const text = normalizeText(itemPlainText(item));
+        for (const prompt of sortedPrompts) {
+          if (usedPromptIds.has(prompt.id)) continue;
+          if (prompt.status === "FAILED" || prompt.status === "DELIVERY_UNCERTAIN") continue;
+          if (normalizeText(prompt.prompt) !== text) continue;
+          const delta = Math.abs((item.ts_ms || 0) - (prompt.created_at || 0));
+          if (!item.ts_ms || delta <= 10 * 60 * 1000) {
+            matched = prompt; usedPromptIds.add(prompt.id); break;
+          }
+        }
+      }
+      entries.push({ item, prompt: matched, optimistic: false });
+    }
+    for (const prompt of sortedPrompts) {
+      if (usedPromptIds.has(prompt.id)) continue;
+      entries.push({
+        item: { kind: "user_message", id: "prompt:" + prompt.id, ts_ms: prompt.created_at || 0, blocks: [{ type: "text", text: prompt.prompt || "", truncated: false }] },
+        prompt, optimistic: true
+      });
+    }
+    entries.sort((a, b) => (a.item.ts_ms || 0) - (b.item.ts_ms || 0) ||
+      (a.optimistic === b.optimistic ? 0 : (a.optimistic ? 1 : -1)));
+    return entries;
+  }
+  function buildConversationNodes(entries, toolResults, groupActivity) {
+    const nodes = [];
+    let activity = [];
+    let texts = [];
+    const flushTurn = () => {
+      if (activity.length) { nodes.push({ type: "activity", id: activity[0].id, parts: activity }); activity = []; }
+      for (const t of texts) nodes.push(t);
+      texts = [];
+    };
+    for (const entry of entries) {
+      const item = entry.item;
+      if (itemIsUser(item)) {
+        if (groupActivity) flushTurn();
+        nodes.push({ type: "user", id: "user:" + item.id, entry });
+        continue;
+      }
+      if (itemIsAssistant(item)) {
+        const blocks = item.blocks || [];
+        for (let index = 0; index < blocks.length; index++) {
+          const block = blocks[index];
+          const blockId = item.id + ":block:" + index;
+          if (block.type === "text") {
+            const node = { type: "text", id: blockId, text: block.text || "", truncated: !!block.truncated };
+            if (groupActivity) texts.push(node); else nodes.push(node);
+          } else if (block.type === "thinking") {
+            if (groupActivity) activity.push({ type: "thinking", id: blockId, text: block.text || "", truncated: !!block.truncated });
+            else nodes.push({ type: "thinking", id: blockId, text: block.text || "", truncated: !!block.truncated });
+          } else if (block.type === "image" || block.type === "document") {
+            if (groupActivity) flushTurn();
+            const mediaKey = block.media_id || block.id || block.name || "";
+            nodes.push({ type: "media", id: block.type + ":" + mediaKey + ":" + index, block });
+          } else if (block.type === "tool_use") {
+            const special = block.name === "AskUserQuestion" || block.name === "ExitPlanMode";
+            if (special) {
+              if (groupActivity) flushTurn();
+              nodes.push({ type: "tool", id: block.id || block.name, block, result: toolResults[block.id] || null });
+            } else if (groupActivity) {
+              activity.push({ type: "tool", id: block.id || block.name, block, result: toolResults[block.id] || null });
+            } else {
+              nodes.push({ type: "tool", id: block.id || block.name, block, result: toolResults[block.id] || null });
+            }
+          }
+        }
+        continue;
+      }
+      if (itemIsToolResult(item)) {
+        if (groupActivity) activity.push({ type: "tool_result", id: item.id, result: item });
+        else nodes.push({ type: "tool_result", id: item.id, result: item });
+      }
+    }
+    if (groupActivity) flushTurn();
+    return nodes;
+  }
+  function questionsFromInput(input) {
+    if (!input || typeof input !== "object" || !Array.isArray(input.questions)) return [];
+    return input.questions.filter((q) => q && typeof q === "object" && String(q.question || "").trim())
+      .map((q) => ({
+        question: String(q.question || ""),
+        header: String(q.header || ""),
+        options: Array.isArray(q.options) ? q.options.map((o) => ({ label: String(o && o.label || ""), description: String(o && o.description || "") })) : [],
+        multiSelect: q.multi_select === true || q.multiSelect === true || q.multi_select === 1 || q.multiSelect === 1
+      }));
+  }
+  function interactionQuestions(interaction) { return questionsFromInput(interaction && interaction.tool_input); }
+  function pendingInteractionForToolUse(toolName, input, interactions) {
+    if (toolName === "AskUserQuestion") {
+      const inputTexts = questionsFromInput(input).map((q) => q.question.trim());
+      for (const interaction of interactions) {
+        if (interaction.kind !== "question" || interaction.status !== "PENDING") continue;
+        const texts = interactionQuestions(interaction).map((q) => q.question.trim());
+        if (!inputTexts.length || !texts.length) return interaction;
+        if (texts.length === inputTexts.length && texts[0] === inputTexts[0]) return interaction;
+      }
+      return null;
+    }
+    if (toolName === "ExitPlanMode") {
+      for (const interaction of interactions) {
+        if (interaction.kind === "plan" && interaction.status === "PENDING") return interaction;
+      }
+    }
+    return null;
+  }
+
+  // ----- Markdown (safe, dependency-free) -----
+  function safeUrl(raw) {
+    const url = String(raw || "").trim();
+    if (/^https?:\/\//i.test(url) || /^mailto:/i.test(url)) return url;
+    return null;
+  }
+  function inlineMarkdown(raw) {
+    let text = esc(raw);
+    const tokens = [];
+    text = text.replace(/`([^`]+)`/g, (_, code) => {
+      const token = "\u0000" + tokens.length + "\u0000";
+      tokens.push(`<code>${code}</code>`);
+      return token;
+    });
+    text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, rawUrl) => {
+      const url = safeUrl(rawUrl.replace(/&amp;/g, "&"));
+      if (!url) return label;
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    });
+    text = text.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (match, pre, rawUrl) => {
+      const url = rawUrl.replace(/[.,;:!?]+$/, "");
+      const tail = rawUrl.slice(url.length);
+      return `${pre}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>${esc(tail)}`;
+    });
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    text = text.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+    text = text.replace(/\u0000(\d+)\u0000/g, (_, index) => tokens[parseInt(index, 10)] || "");
+    return text;
+  }
+  function renderMarkdown(source) {
+    const lines = String(source || "").replace(/\r\n/g, "\n").split("\n");
+    const out = [];
+    let i = 0;
+    let paragraph = [];
+    let listType = null;
+    let listItems = [];
+    const flushParagraph = () => {
+      if (paragraph.length) {
+        out.push(`<p>${paragraph.map(inlineMarkdown).join("<br>")}</p>`);
+        paragraph = [];
+      }
+    };
+    const flushList = () => {
+      if (listItems.length) {
+        out.push(`<${listType}>${listItems.map((item) => `<li>${inlineMarkdown(item)}</li>`).join("")}</${listType}>`);
+        listItems = [];
+        listType = null;
+      }
+    };
+    while (i < lines.length) {
+      const line = lines[i];
+      if (/^```/.test(line)) {
+        flushParagraph(); flushList();
+        const lang = line.slice(3).trim();
+        const code = [];
+        i++;
+        while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
+        if (i < lines.length) i++;
+        out.push(`<pre class="md-code"><code>${esc(code.join("\n"))}</code></pre>`);
+        continue;
+      }
+      if (!line.trim()) { flushParagraph(); flushList(); i++; continue; }
+      const heading = line.match(/^(#{1,6})\s+(.*)$/);
+      if (heading) {
+        flushParagraph(); flushList();
+        const level = Math.min(6, heading[1].length);
+        out.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+        i++; continue;
+      }
+      const ul = line.match(/^\s*[-*+]\s+(.*)$/);
+      const ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+      if (ul || ol) {
+        flushParagraph();
+        const kind = ol ? "ol" : "ul";
+        if (listType && listType !== kind) flushList();
+        listType = kind;
+        listItems.push((ul || ol)[1]);
+        i++; continue;
+      }
+      if (/^>\s?/.test(line)) {
+        flushParagraph(); flushList();
+        out.push(`<blockquote>${inlineMarkdown(line.replace(/^>\s?/, ""))}</blockquote>`);
+        i++; continue;
+      }
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(line.trim())) {
+        flushParagraph(); flushList();
+        out.push("<hr>"); i++; continue;
+      }
+      flushList();
+      paragraph.push(line);
+      i++;
+    }
+    flushParagraph(); flushList();
+    return `<div class="markdown">${out.join("") || "<p></p>"}</div>`;
+  }
+
+  function prettyJson(value) {
+    if (value == null) return "";
+    try { return JSON.stringify(value, null, 2); } catch (_) { return String(value); }
+  }
+  function planTextFromInput(input) {
+    if (input && typeof input === "object" && typeof input.plan === "string") return input.plan.trim();
+    return "";
+  }
+  function planTitle(plan, interaction) {
+    for (const line of String(plan || "").split("\n")) {
+      const cleaned = line.replace(/^#+\s*/, "").trim();
+      if (cleaned) return cleaned;
+    }
+    if (interaction && interaction.summary && interaction.summary.trim()) return interaction.summary.trim();
+    return "Plan ready for review";
+  }
+  function planPreview(plan) {
+    const lines = String(plan || "").split("\n").map((line) => line.replace(/^#+\s*/, "").trim()).filter(Boolean).slice(1).join(" ");
+    return lines.length > 320 ? lines.slice(0, 320) + "…" : lines;
+  }
+  function toolSummary(input) {
+    if (input && typeof input === "object") {
+      if (Array.isArray(input.questions) && input.questions.length) {
+        return input.questions.length + " question" + (input.questions.length === 1 ? "" : "s");
+      }
+      if (typeof input.plan === "string" && input.plan.trim()) return planTitle(input.plan, null);
+      for (const key of ["description", "command", "file_path", "path", "pattern", "query", "url", "prompt"]) {
+        const value = input[key];
+        if (typeof value === "string" && value.trim()) return value.trim().replace(/\s+/g, " ");
+      }
+    }
+    const text = prettyJson(input).replace(/\s+/g, " ");
+    return text.length <= 90 ? text : text.slice(0, 90) + "…";
+  }
+  function interactionPlanText(interaction) {
+    if (!interaction) return "";
+    if (interaction.tool_input && typeof interaction.tool_input.plan === "string" && interaction.tool_input.plan.trim()) {
+      return interaction.tool_input.plan.trim();
+    }
+    return interaction.summary || "";
+  }
+  const HIGH_RISK_RE = /(\brm\s+-[a-zA-Z]*[rf][a-zA-Z]*\b)|(\bgit\s+(reset\s+--hard|clean\s+-[a-zA-Z]*f|push\s+--force))|(\bdel\s+\/[sqf]\b)|(\bremove-item\b.*-recurse)|(\bformat\s+[a-z]:)|(\bshutdown\b)|(\breg\s+delete\b)|(\b(taskkill|Stop-Process)\b)|(\|\s*(sh|bash|powershell|pwsh)\b)/i;
+  function interactionCommand(interaction) {
+    return interaction && interaction.tool_input && typeof interaction.tool_input.command === "string"
+      ? interaction.tool_input.command : null;
+  }
+  function interactionHighRisk(interaction) {
+    const cmd = interactionCommand(interaction);
+    return !!cmd && HIGH_RISK_RE.test(cmd);
+  }
+
+  // ----- Media/document rendering -----
+  function mediaUrl(sessionId, mediaId, attachment) {
+    return "/api/v1/sessions/" + encodeURIComponent(sessionId) + (attachment ? "/attachments/" : "/media/") + encodeURIComponent(mediaId);
+  }
+  function renderImage(sessionId, mediaId, mediaType, label, attachment) {
+    if (!mediaId) return `<div class="hint">${esc(mediaType || label || "Image")}</div>`;
+    const url = mediaUrl(sessionId, mediaId, attachment);
+    return `<img class="media-img" src="${esc(url)}" alt="${esc(label || "Image")}" loading="lazy" data-zoom-src="${esc(url)}">`;
+  }
+  function renderDocumentTile(sessionId, mediaId, name, mediaType, byteSize, attachment) {
+    const safeName = name || "document";
+    const meta = [mediaType || "file", fmtBytes(byteSize)].filter(Boolean).join(" · ");
+    const url = mediaId ? mediaUrl(sessionId, mediaId, attachment) : "";
+    return `<div class="doc-tile" ${url ? `data-doc-url="${esc(url)}"` : ""} data-doc-name="${esc(safeName)}" data-doc-type="${esc(mediaType || "")}">
+      <div class="doc-icon">${icon("description")}</div>
+      <div class="doc-info"><div class="doc-name">${esc(safeName)}</div><div class="doc-meta">${esc(meta)}</div></div>
+      ${url ? `<div class="doc-actions"><button class="btn text small" type="button" data-doc-preview>Preview</button><button class="btn text small" type="button" data-doc-download>${icon("download", "sm")}</button></div>` : '<span class="hint">Unavailable on workstation</span>'}
+    </div>`;
+  }
+  function renderMediaBlock(sessionId, block) {
+    if (block.type === "image") return `<div class="media-inline">${renderImage(sessionId, block.media_id, block.media_type, "Image", false)}</div>`;
+    if (block.type === "document") return renderDocumentTile(sessionId, block.media_id, block.name, block.media_type, block.byte_size, false);
+    return "";
+  }
+  function renderMediaRef(sessionId, ref) {
+    const isImage = String(ref.media_type || "").startsWith("image/");
+    if (isImage) return `<div class="media-inline">${renderImage(sessionId, ref.id, ref.media_type, ref.name || "Image", false)}</div>`;
+    return renderDocumentTile(sessionId, ref.id, ref.name || "document", ref.media_type, ref.byte_size, false);
+  }
+
+  // ----- Conversation rendering -----
+  function expandedKey(kind, id) { return kind + ":" + id; }
+  function toggleExpanded(key) {
+    if (state.expanded.has(key)) state.expanded.delete(key); else state.expanded.add(key);
+    renderConversation();
+  }
+  function renderCodePanel(label, text, opts) {
+    opts = opts || {};
+    return `<div><div class="code-label">${esc(label)}</div>
+      <div class="code-box ${opts.error ? "error" : ""}">${esc(text)}</div>
+      ${opts.footer ? `<div class="code-foot">${esc(opts.footer)}</div>` : ""}</div>`;
+  }
+  function renderThinkingPanel(part) {
+    return `<div style="background:var(--code-bg);border-radius:10px;padding:10px">
+      <div style="display:flex;align-items:center;gap:5px;color:var(--text-secondary);font-size:11.5px;font-weight:700">${icon("psychology", "xs")}Thinking</div>
+      <div style="margin-top:6px;font-size:12.5px;font-style:italic;color:var(--text-secondary);white-space:pre-wrap;overflow-wrap:anywhere">${esc(part.text || "")}</div>
+      ${part.truncated ? '<div class="hint" style="margin-top:4px">Thinking truncated</div>' : ""}
+    </div>`;
+  }
+  function renderToolDetailCard(block, result, sessionId) {
+    const failed = result && result.is_error === true;
+    const summary = toolSummary(block.input);
+    const resultText = result ? (result.content || "") : "";
+    const media = result && Array.isArray(result.media) ? result.media : [];
+    const omitted = result && intOf(result.image_count) > media.filter((m) => String(m.media_type || "").startsWith("image/")).length;
+    const footer = [omitted ? intOf(result.image_count) + " image" + (intOf(result.image_count) === 1 ? "" : "s") : "", result && result.truncated ? "Output truncated" : ""].filter(Boolean).join(" · ");
+    return `<div class="detail-card">
+      <div class="dhead">${icon(failed ? "error" : "build", "sm " + (failed ? "failed" : ""))}<span>${esc(block.name || "Tool")}</span>${result ? `<span class="status ${failed ? "failed" : ""}">${failed ? "Failed" : "Done"}</span>` : ""}</div>
+      ${summary ? `<div class="hint">${esc(summary)}</div>` : ""}
+      ${block.input != null ? renderCodePanel("Input", prettyJson(block.input)) : ""}
+      ${result ? renderCodePanel(failed ? "Error" : "Result", resultText || "(no output)", { error: failed, footer }) : ""}
+      ${media.length ? `<div>${media.map((ref) => renderMediaRef(sessionId, ref)).join("")}</div>` : ""}
+    </div>`;
+  }
+  function renderToolResultDetail(result, sessionId) {
+    const failed = result && result.is_error === true;
+    const media = result && Array.isArray(result.media) ? result.media : [];
+    const omitted = result && intOf(result.image_count) > media.filter((m) => String(m.media_type || "").startsWith("image/")).length;
+    const footer = [omitted ? intOf(result.image_count) + " image" + (intOf(result.image_count) === 1 ? "" : "s") : "", result && result.truncated ? "Output truncated" : ""].filter(Boolean).join(" · ");
+    return `<div class="detail-card">
+      <div class="dhead">${icon(failed ? "error" : "build", "sm " + (failed ? "failed" : ""))}<span>Tool result</span></div>
+      ${renderCodePanel(failed ? "Error" : "Result", (result && result.content) || "(no output)", { error: failed, footer })}
+      ${media.length ? `<div>${media.map((ref) => renderMediaRef(sessionId, ref)).join("")}</div>` : ""}
+    </div>`;
+  }
+  function renderActivityNode(node, ctx) {
+    let thinkingCount = 0, toolCount = 0, resultCount = 0, hasResult = false, anyFailed = false;
+    for (const part of node.parts) {
+      if (part.type === "thinking") thinkingCount++;
+      else if (part.type === "tool") {
+        toolCount++;
+        const result = part.result || ctx.toolResults[part.block.id];
+        if (result) { hasResult = true; anyFailed = anyFailed || result.is_error === true; }
+      } else if (part.type === "tool_result") {
+        resultCount++; hasResult = true;
+        anyFailed = anyFailed || part.result.is_error === true;
+      }
+    }
+    const labels = [];
+    if (thinkingCount) labels.push(thinkingCount + " thinking");
+    if (toolCount) labels.push(toolCount + " tool step" + (toolCount === 1 ? "" : "s"));
+    if (resultCount) labels.push(resultCount + " result" + (resultCount === 1 ? "" : "s"));
+    const title = labels.length ? labels.join(" · ") : "Activity";
+    const key = expandedKey("activity", node.id);
+    const expanded = state.expanded.has(key);
+    const partsHtml = node.parts.map((part) => {
+      if (part.type === "thinking") return renderThinkingPanel(part);
+      if (part.type === "tool") return renderToolDetailCard(part.block, part.result || ctx.toolResults[part.block.id], ctx.sessionId);
+      return renderToolResultDetail(part.result, ctx.sessionId);
+    }).join("");
+    return `<div class="activity-group">
+      <button class="activity-row" type="button" data-toggle-expand="${esc(key)}" aria-expanded="${expanded}">
+        <span class="activity-title">${esc(title)}</span>
+        ${hasResult ? `<span class="activity-status ${anyFailed ? "failed" : ""}">${anyFailed ? "Failed" : "Done"}</span>` : ""}
+        ${icon("chevronDown", "sm chev " + (expanded ? "open" : ""))}
+      </button>
+      ${expanded ? `<div class="activity-body">${partsHtml}</div>` : ""}
+    </div>`;
+  }
+  function renderStandaloneToolNode(node, ctx) {
+    if (node.block.name === "AskUserQuestion") return renderQuestionCard(node.block, ctx);
+    if (node.block.name === "ExitPlanMode") return renderPlanCard(node.block, ctx);
+    const failed = node.result && node.result.is_error === true;
+    const summary = toolSummary(node.block.input);
+    const key = expandedKey("tool", node.id);
+    const expanded = state.expanded.has(key);
+    const resultText = node.result ? (node.result.content || "") : "";
+    const media = node.result && Array.isArray(node.result.media) ? node.result.media : [];
+    const foot = [node.result && intOf(node.result.image_count) > media.filter((m) => String(m.media_type || "").startsWith("image/")).length ? intOf(node.result.image_count) + " image" + (intOf(node.result.image_count) === 1 ? "" : "s") + " omitted" : "", node.result && node.result.truncated ? "Output truncated" : ""].filter(Boolean).join(" · ");
+    return `<div class="expand-card">
+      <button class="expand-row" type="button" data-toggle-expand="${esc(key)}" aria-expanded="${expanded}">
+        ${icon(failed ? "error" : "build", "sm lead-icon " + (failed ? "failed" : ""))}
+        <span class="name">${esc(node.block.name || "Tool")}</span>
+        <span class="sub">${esc(summary || "")}</span>
+        ${icon("chevronDown", "sm chev " + (expanded ? "open" : ""))}
+      </button>
+      ${expanded ? `<div class="expand-body">
+        ${node.block.input != null ? renderCodePanel("Input", prettyJson(node.block.input)) : ""}
+        ${node.result ? `<div style="height:8px"></div>${renderCodePanel(failed ? "Error" : "Result", resultText || "(no output)", { error: failed, footer: foot })}` : ""}
+        ${media.length ? `<div style="margin-top:8px">${media.map((ref) => renderMediaRef(ctx.sessionId, ref)).join("")}</div>` : ""}
+      </div>` : ""}
+    </div>`;
+  }
+  function renderStandaloneThinkingNode(node) {
+    const key = expandedKey("thinking", node.id);
+    const expanded = state.expanded.has(key);
+    const preview = String(node.text || "").replace(/\s+/g, " ");
+    return `<div class="expand-card">
+      <button class="expand-row" type="button" data-toggle-expand="${esc(key)}" aria-expanded="${expanded}">
+        ${icon("psychology", "sm lead-icon")}
+        <span class="name" style="font-family:var(--sans)">Thinking</span>
+        <span class="sub">${esc(preview)}</span>
+        ${icon("chevronDown", "sm chev " + (expanded ? "open" : ""))}
+      </button>
+      ${expanded ? `<div class="expand-body">${renderThinkingPanel(node)}</div>` : ""}
+    </div>`;
+  }
+  function renderPromptDelivery(prompt, ctx) {
+    if (!prompt) return "";
+    const status = String(prompt.status || "DELIVERY_UNCERTAIN").toUpperCase();
+    const uncertain = status === "DELIVERY_UNCERTAIN";
+    const failed = status === "FAILED";
+    const showBadge = status !== "CONFIRMED";
+    const active = status === "QUEUED" || status === "SENDING" || status === "SUBMITTED";
+    const canRetry = (failed || uncertain) && !active;
+    if (!showBadge && !prompt.error && !prompt.detail && !canRetry) return "";
+    return `<div class="prompt-delivery">
+      ${showBadge ? statusBadge(promptLabel(status), promptTone(status)) : ""}
+      ${uncertain ? '<div class="note">Delivery is uncertain. Check the session before resending.</div>' : ""}
+      ${prompt.error ? `<div class="err">${esc(prompt.error)}</div>` : ""}
+      ${prompt.detail ? `<div class="detail">${esc(prompt.detail)}</div>` : ""}
+      ${canRetry ? `<button class="btn text small" type="button" data-retry-prompt="${esc(prompt.id)}">${icon("refresh", "sm")}${uncertain ? "Resend as new prompt…" : "Retry"}</button>` : ""}
+    </div>`;
+  }
+  function renderUserNode(node, ctx) {
+    const item = node.entry.item;
+    const prompt = node.entry.prompt;
+    const blocks = item.blocks || [];
+    const textBlocks = blocks.filter((b) => b.type === "text");
+    const images = blocks.filter((b) => b.type === "image");
+    const docs = blocks.filter((b) => b.type === "document");
+    const attachments = prompt && Array.isArray(prompt.attachments) ? prompt.attachments : [];
+    return `<div class="user-row"><div class="user-bubble" data-message-id="${esc(item.id)}">
+      ${textBlocks.map((b) => `${renderMarkdown(b.text || "")}${b.truncated ? '<div class="truncated-note">Message truncated</div>' : ""}`).join("")}
+      ${images.map((b) => `<div class="media-inline">${renderImage(ctx.sessionId, b.media_id, b.media_type, "Image", false)}</div>`).join("")}
+      ${docs.map((b) => renderDocumentTile(ctx.sessionId, b.media_id, b.name, b.media_type, b.byte_size, false)).join("")}
+      ${attachments.map((a) => String(a.media_type || "").startsWith("image/")
+        ? `<div class="media-inline">${renderImage(ctx.sessionId, a.id, a.media_type, a.filename, true)}</div>`
+        : renderDocumentTile(ctx.sessionId, a.id, a.filename, a.media_type, a.size_bytes, true)).join("")}
+      ${renderPromptDelivery(prompt, ctx)}
+    </div></div>`;
+  }
+  function renderAssistantTextNode(node) {
+    return `<div class="assistant-row">
+      <div class="assistant-avatar">${icon("autoAwesome")}</div>
+      <div class="assistant-body">${renderMarkdown(node.text || "")}${node.truncated ? '<div class="truncated-note">Message truncated</div>' : ""}</div>
+    </div>`;
+  }
+  function renderQuestionCard(block, ctx) {
+    const inputTexts = questionsFromInput(block.input);
+    const interaction = pendingInteractionForToolUse("AskUserQuestion", block.input, ctx.pending);
+    const result = ctx.toolResults[block.id];
+    if (interaction && interaction.status === "PENDING") return renderInlineQuestionForm(interaction);
+    const questions = interaction ? interactionQuestions(interaction) : inputTexts;
+    return `<div class="inline-card">
+      <div class="inline-card-head">${icon("help")}<span class="t">Question from Claude</span></div>
+      ${questions.length ? questions.map((q) => `<div style="margin-top:8px">
+        ${q.header ? `<div class="question-header">${esc(q.header)}</div>` : ""}
+        <div style="font-size:13.5px;font-weight:600">${esc(q.question)}</div>
+        ${q.options.map((o) => `<div class="hint" style="margin-top:4px">${q.multiSelect ? "☐" : "○"} ${esc(o.label)}${o.description ? " — " + esc(o.description) : ""}</div>`).join("")}
+      </div>`).join("") : '<div class="hint" style="margin-top:8px">Question details are no longer available.</div>'}
+      ${result && String(result.content || "").trim() ? `<div class="hint" style="margin-top:8px">${esc(String(result.content).trim().slice(0, 400))}</div>` : ""}
+    </div>`;
+  }
+  function renderPlanCard(block, ctx) {
+    const interaction = pendingInteractionForToolUse("ExitPlanMode", block.input, ctx.pending);
+    const plan = interaction ? interactionPlanText(interaction) : planTextFromInput(block.input);
+    const title = planTitle(plan, interaction);
+    const preview = planPreview(plan);
+    const pending = interaction && interaction.status === "PENDING";
+    const result = ctx.toolResults[block.id];
+    return `<div class="inline-card">
+      <div class="inline-card-head">${icon("description")}<span class="t">Plan from Claude</span>${pending ? statusBadge("PLAN READY", "tone-warning", "no-dot") : ""}</div>
+      <div style="font-size:13.5px;font-weight:600">${esc(title)}</div>
+      ${preview ? `<div class="hint" style="margin-top:4px">${esc(preview)}</div>` : ""}
+      ${pending ? `<div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn tonal small" type="button" data-open-interaction="${esc(interaction.id)}">${icon("rule", "sm")}Review plan</button></div>` : ""}
+      ${!pending && result && String(result.content || "").trim() ? `<div class="hint" style="margin-top:8px">${esc(String(result.content).trim().slice(0, 500))}</div>` : ""}
+    </div>`;
+  }
+  function questionDraft(id) {
+    if (!state.questionDrafts[id]) state.questionDrafts[id] = { single: {}, multi: {}, custom: {} };
+    const d = state.questionDrafts[id];
+    if (!d.single) d.single = {};
+    if (!d.multi) d.multi = {};
+    if (!d.custom) d.custom = {};
+    return d;
+  }
+  function renderQuestionFormFields(interaction) {
+    const id = interaction.id;
+    const draft = questionDraft(id);
+    const questions = interactionQuestions(interaction);
+    if (!questions.length) return '<div class="hint">This question payload has no supported questions.</div>';
+    return questions.map((q, index) => {
+      const selectedMulti = draft.multi[index] || [];
+      const single = draft.single[index] || "";
+      const custom = draft.custom[index] || "";
+      const optionHtml = q.options.map((o, oi) => {
+        const selected = q.multiSelect ? selectedMulti.includes(o.label) : single === o.label;
+        return `<label class="question-option ${selected ? "selected" : ""}" data-q-option-label="${index}:${oi}">
+          <input type="${q.multiSelect ? "checkbox" : "radio"}" name="q-${esc(id)}-${index}" data-q-option="${index}:${oi}" ${selected ? "checked" : ""}>
+          <span><span class="label">${esc(o.label)}</span>${o.description ? `<span class="desc" style="display:block">${esc(o.description)}</span>` : ""}</span>
+        </label>`;
+      }).join("");
+      return `<div class="question-block">
+        ${q.header ? `<div class="question-header">${esc(q.header)}</div>` : ""}
+        <div class="question-text">${esc(q.question)}</div>
+        ${q.multiSelect ? '<div class="hint" style="margin-top:4px">Select all that apply</div>' : ""}
+        ${optionHtml}
+        <div class="field" style="margin-top:8px">
+          <label>${q.options.length ? "Custom answer (optional)" : "Your answer"}</label>
+          <textarea data-q-custom="${index}" rows="1" placeholder="${q.options.length ? "Overrides the selection above" : "Type a free-text answer"}">${esc(custom)}</textarea>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  function renderInlineQuestionForm(interaction) {
+    const id = interaction.id;
+    const err = state.questionErrors[id];
+    const busy = state.busy.has("question:" + id);
+    const expired = Date.now() > intOf(interaction.expires_at);
+    return `<div class="inline-card" data-question-card="${esc(id)}">
+      <div class="inline-card-head">${icon("help")}<span class="t">Question from Claude</span>${statusBadge("WAITING FOR ANSWER", "tone-warning", "no-dot")}</div>
+      <div class="question-form">${renderQuestionFormFields(interaction)}</div>
+      ${err ? `<div class="error-banner">${icon("error", "sm")}<span>${esc(err)}</span></div>` : ""}
+      ${expired ? `<div class="error-banner" style="margin-top:8px">${icon("error", "sm")}<span>This question expired. Claude Code falls back to its local prompt.</span></div>` : ""}
+      <button class="btn primary block" type="button" data-submit-question="${esc(id)}" ${busy || expired ? "disabled" : ""} style="margin-top:10px">
+        ${busy ? '<span class="spinner sm"></span>Submitting…' : icon("send", "sm") + "Submit answer"}
+      </button>
+    </div>`;
+  }
+  function renderPendingCard(interaction) {
+    const title = interaction.kind === "question" ? "Question from Claude" :
+      interaction.kind === "plan" ? "Plan approval needed" : "Permission needed · " + (interaction.tool_name || "");
+    const summary = interactionSummary(interaction);
+    return `<div class="pending-card">
+      ${icon("warning")}
+      <div class="info"><div class="t">${esc(title)}</div><div class="s">${esc(summary)}</div></div>
+      <button class="btn tonal small" type="button" data-open-interaction="${esc(interaction.id)}">Review</button>
+    </div>`;
+  }
+  function interactionSummary(interaction) {
+    if (interaction.kind === "question") {
+      const qs = interactionQuestions(interaction);
+      if (qs.length === 1) return qs[0].question;
+      if (qs.length > 1) return qs.length + " questions · " + qs[0].question;
+    }
+    if (interaction.kind === "plan") return planTitle(interactionPlanText(interaction), interaction);
+    return interaction.summary || "";
+  }
+  function renderConversation(preserveOlderScroll) {
+    const msgs = $("conversation-messages");
+    if (!msgs) return;
+    const conv = state.conv;
+    if (!conv) { msgs.innerHTML = ""; return; }
+    const pane = $("conversation-pane");
+    const prevScrollTop = pane ? pane.scrollTop : 0;
+    const prevScrollHeight = pane ? pane.scrollHeight : 0;
+    const nearBottom = pane ? (pane.scrollHeight - pane.scrollTop - pane.clientHeight < 120) : true;
+    if (!conv.loaded && conv.error == null) {
+      msgs.innerHTML = '<div class="center-box"><span class="spinner"></span></div>';
+      return;
+    }
+    if (conv.error != null && (!conv.loaded || !(conv.items || []).length)) {
+      msgs.innerHTML = `<div class="empty-state">${icon("cloudOff")}<div class="title">Could not load conversation</div><div class="msg">${esc(conv.error)}</div><div style="margin-top:10px"><button class="btn" type="button" id="conversation-retry-load">Retry</button></div></div>`;
+      const retry = $("conversation-retry-load");
+      if (retry) retry.addEventListener("click", () => loadConversation(conv.sessionId));
+      return;
+    }
+    if (conv.loaded && !conv.available) {
+      msgs.innerHTML = `<div class="empty-state">${icon("chat")}<div class="title">Conversation unavailable</div><div class="msg">This session does not have a readable transcript yet.</div></div>`;
+      return;
+    }
+    const sessionId = state.openSessionId;
+    const items = conv.items || [];
+    const prompts = state.prompts[sessionId] || [];
+    const entries = buildConversationEntries(items, prompts, sessionId);
+    const toolResults = {};
+    for (const item of items) {
+      if (itemIsToolResult(item) && item.tool_use_id) toolResults[item.tool_use_id] = item;
+    }
+    const nodes = buildConversationNodes(entries, toolResults, state.groupActivity);
+    const pending = state.interactions.filter((i) => i.session_id === sessionId && i.status === "PENDING");
+    const inlineIds = new Set();
+    for (const item of items) {
+      if (!itemIsAssistant(item)) continue;
+      for (const block of (item.blocks || [])) {
+        if (block.type !== "tool_use") continue;
+        const match = pendingInteractionForToolUse(block.name, block.input, pending);
+        if (match) inlineIds.add(match.id);
+      }
+    }
+    const bottomPending = pending.filter((i) => !inlineIds.has(i.id));
+    const ctx = { sessionId, toolResults, pending };
+    if (!nodes.length && !bottomPending.length) {
+      msgs.innerHTML = `<div class="empty-state">${icon("chat")}<div class="title">No messages yet</div><div class="msg">Send a prompt below to start the conversation.</div></div>`;
+      return;
+    }
+    const parts = [];
+    if (conv.hasMore || conv.loadingOlder) {
+      parts.push(`<div class="older-indicator">${conv.loadingOlder ? '<span class="spinner sm"></span>' : "Scroll up to load older messages"}</div>`);
+    }
+    for (const node of nodes) {
+      if (node.type === "user") parts.push(renderUserNode(node, ctx));
+      else if (node.type === "text") parts.push(renderAssistantTextNode(node));
+      else if (node.type === "thinking") parts.push(renderStandaloneThinkingNode(node));
+      else if (node.type === "tool") parts.push(renderStandaloneToolNode(node, ctx));
+      else if (node.type === "tool_result") parts.push(`<div class="expand-card"><div style="padding:10px">${renderToolResultDetail(node.result, sessionId)}</div></div>`);
+      else if (node.type === "media") parts.push(`<div class="media-inline">${renderMediaBlock(sessionId, node.block)}</div>`);
+      else if (node.type === "activity") parts.push(renderActivityNode(node, ctx));
+    }
+    for (const interaction of bottomPending) parts.push(renderPendingCard(interaction));
+    msgs.innerHTML = parts.join("");
+    if (pane) {
+      if (state.scrollInitial) {
+        pane.scrollTop = pane.scrollHeight;
+        state.scrollInitial = false;
+      } else if (preserveOlderScroll) {
+        pane.scrollTop = Math.max(0, pane.scrollHeight - prevScrollHeight + prevScrollTop);
+      } else if (nearBottom) {
+        pane.scrollTop = pane.scrollHeight;
+      } else {
+        pane.scrollTop = prevScrollTop;
+      }
+    }
+  }
+
+  // ----- Interactions -----
+  async function respondAction(id, action, options) {
+    options = options || {};
+    const interaction = state.interactions.find((i) => i.id === id);
+    if (!interaction && !options.sessionId) return;
+    const key = "respond:" + id;
+    if (state.busy.has(key)) return;
+    state.busy.add(key);
+    state.errors[key] = null;
+    try {
+      const body = { action, session_id: options.sessionId || interaction.session_id };
+      if ((action === "reject" || action === "revise") && options.message != null) body.message = options.message;
+      if (action === "answer" && options.answers) body.answers = options.answers;
+      await apiJson("/api/v1/interactions/" + encodeURIComponent(id) + "/respond", {
+        method: "POST", headers: jsonHeaders(), body: JSON.stringify(body)
+      });
+      state.interactions = state.interactions.filter((i) => i.id !== id);
+      delete state.questionDrafts[id];
+      delete state.questionErrors[id];
+      renderInteractions();
+      if (state.view === "session") renderConversation();
+      else renderDashboard();
+      refreshInteractions();
+      refreshSessions();
+      toast(action === "approve" ? "Approved once for this request" :
+        action === "revise" ? "Feedback sent to revise the plan" :
+        action === "answer" ? "Answer submitted" : "Request rejected");
+      return true;
+    } catch (error) {
+      if (error && error.message === "unauthorized") return false;
+      const message = error && error.message ? error.message : "Could not send the decision. The request was not resolved.";
+      if (options.onError) options.onError(message);
+      else toast(message);
+      if (error && (error.status === 409 || error.status === 410)) refreshInteractions();
+      return false;
+    } finally {
+      state.busy.delete(key);
+      renderInteractions();
+    }
+  }
+  function collectQuestionAnswers(interaction, draft) {
+    const questions = interactionQuestions(interaction);
+    const answers = {};
+    for (let index = 0; index < questions.length; index++) {
+      const q = questions[index];
+      const custom = String((draft.custom && draft.custom[index]) || "").trim();
+      let answer = custom;
+      if (!answer) {
+        if (q.multiSelect) {
+          const selected = draft.multi && draft.multi[index] ? draft.multi[index] : [];
+          answer = q.options.map((o) => o.label).filter((label) => selected.includes(label)).join(", ");
+        } else {
+          answer = (draft.single && draft.single[index]) || "";
+        }
+      }
+      if (!String(answer).trim()) return { error: "Please answer every question before submitting." };
+      answers[q.question] = String(answer).trim();
+    }
+    return { answers };
+  }
+  async function submitInlineQuestion(id) {
+    const interaction = state.interactions.find((i) => i.id === id);
+    if (!interaction) return;
+    const draft = questionDraft(id);
+    const collected = collectQuestionAnswers(interaction, draft);
+    if (collected.error) {
+      state.questionErrors[id] = collected.error;
+      renderConversation();
+      return;
+    }
+    state.questionErrors[id] = null;
+    state.busy.add("question:" + id);
+    renderConversation();
+    const ok = await respondAction(id, "answer", { answers: collected.answers, sessionId: interaction.session_id, onError: (msg) => { state.questionErrors[id] = msg; renderConversation(); } });
+    state.busy.delete("question:" + id);
+    if (!ok && state.questionErrors[id]) renderConversation();
+  }
+  function openInteractionSheet(id) {
+    const interaction = state.interactions.find((i) => i.id === id);
+    if (!interaction) { toast("This request is no longer pending"); refreshInteractions(); return; }
+    const kind = interaction.kind;
+    const title = kind === "question" ? "Question from Claude" : kind === "plan" ? "Plan approval" : "Permission request";
+    const session = state.sessions.find((s) => s.id === interaction.session_id);
+    const sessionName = session ? displayName(session) : (interaction.session_title || interaction.session_id);
+    let body = "";
+    if (kind === "question") {
+      body = `<div id="sheet-question-form" data-question-card="${esc(id)}">${renderQuestionFormFields(interaction)}</div>
+        <div id="sheet-error"></div>
+        <button class="btn primary block" type="button" id="sheet-question-submit" style="margin-top:12px">${icon("send", "sm")}Submit answer</button>`;
+    } else if (kind === "plan") {
+      const plan = interactionPlanText(interaction);
+      body = `<div class="inline-card">
+          <div class="inline-card-head">${icon("description")}<span class="t">Plan for approval</span><span class="tool-chip">${esc(interaction.tool_name || "ExitPlanMode")}</span></div>
+          ${renderMarkdown(plan)}
+        </div>
+        <div class="field" style="margin-top:10px"><label for="sheet-feedback">Plan feedback (required to revise)</label>
+          <textarea id="sheet-feedback" rows="3" maxlength="2000" placeholder="Tell Claude what to change; optional when rejecting"></textarea>
+        </div>
+        <div id="sheet-error"></div>
+        <div class="sheet-actions">
+          <button class="btn danger-text text" type="button" data-sheet-respond="reject">Reject plan</button>
+          <button class="btn tonal" type="button" data-sheet-respond="revise">Revise plan</button>
+          <button class="btn primary" type="button" data-sheet-respond="approve">Approve plan</button>
+        </div>`;
+    } else {
+      const operation = interactionCommand(interaction) || prettyJson(interaction.tool_input);
+      body = `<div class="inline-card">
+          <div class="inline-card-head">${icon("warning")}<span class="t">Requested operation</span><span class="tool-chip">${esc(interaction.tool_name || "")}</span></div>
+          <div style="font-size:13px;margin-bottom:8px">${esc(interaction.summary || "")}</div>
+          ${interactionHighRisk(interaction) ? `<div style="margin-bottom:8px">${statusBadge("HIGH-RISK COMMAND", "tone-danger", "no-dot")}</div>` : ""}
+          <div class="code-box">${esc(operation)}</div>
+        </div>
+        <div class="field" style="margin-top:10px"><label for="sheet-feedback">Explanation when rejecting (optional)</label>
+          <textarea id="sheet-feedback" rows="3" maxlength="2000" placeholder="Sent to Claude if you reject"></textarea>
+        </div>
+        <div id="sheet-error"></div>
+        <div class="sheet-actions">
+          <button class="btn danger-text text" type="button" data-sheet-respond="reject">Reject</button>
+          <button class="btn primary" type="button" data-sheet-respond="approve">Approve once</button>
+        </div>`;
+    }
+    openSheet(`
+      <div class="sheet-head">
+        <div style="flex:1"><div class="sheet-title">${esc(title)}</div><div class="sheet-sub">${esc(sessionName)}</div></div>
+        <button class="icon-btn" type="button" data-close-sheet title="Close">${icon("close")}</button>
+      </div>
+      ${body}`);
+    const sheet = $("sheet-layer").querySelector(".sheet");
+    if (kind === "question") {
+      const submit = $("sheet-question-submit");
+      if (submit) submit.addEventListener("click", async () => {
+        const draft = questionDraft(id);
+        const collected = collectQuestionAnswers(interaction, draft);
+        const err = $("sheet-error");
+        if (collected.error) { err.innerHTML = `<div class="error-banner" style="margin-top:8px">${icon("error", "sm")}<span>${esc(collected.error)}</span></div>`; return; }
+        submit.disabled = true;
+        submit.innerHTML = '<span class="spinner sm"></span>Submitting…';
+        const ok = await respondAction(id, "answer", { answers: collected.answers, sessionId: interaction.session_id, onError: (msg) => { err.innerHTML = `<div class="error-banner" style="margin-top:8px">${icon("error", "sm")}<span>${esc(msg)}</span></div>`; } });
+        if (ok) closeSheet(); else { submit.disabled = false; submit.innerHTML = `${icon("send", "sm")}Submit answer`; }
+      });
+    } else {
+      sheet.querySelectorAll("[data-sheet-respond]").forEach((btn) => btn.addEventListener("click", async () => {
+        const action = btn.dataset.sheetRespond;
+        const feedback = $("sheet-feedback") ? $("sheet-feedback").value : "";
+        const err = $("sheet-error");
+        if (action === "revise" && !feedback.trim()) {
+          err.innerHTML = `<div class="error-banner" style="margin-top:8px">${icon("error", "sm")}<span>Enter feedback to revise the plan.</span></div>`;
+          return;
+        }
+        if (action === "approve" && kind !== "plan" && interactionHighRisk(interaction)) {
+          const confirmed = await confirmDialog({
+            title: "Confirm high-risk action",
+            html: `<div>This command matches patterns that can delete data or change repository state.</div><div class="code-box" style="margin-top:10px">${esc(interactionCommand(interaction) || "")}</div>`,
+            confirmLabel: "Approve anyway", danger: true
+          });
+          if (!confirmed) return;
+        }
+        btn.disabled = true;
+        const ok = await respondAction(id, action, {
+          sessionId: interaction.session_id, message: action === "reject" || action === "revise" ? feedback : null,
+          onError: (msg) => { err.innerHTML = `<div class="error-banner" style="margin-top:8px">${icon("error", "sm")}<span>${esc(msg)}</span></div>`; }
+        });
+        if (ok) closeSheet(); else btn.disabled = false;
+      }));
+    }
+  }
   function renderInteractions() {
-    const pending = state.interactions.filter(i => i.status === "PENDING");
+    const pending = state.interactions.filter((i) => i.status === "PENDING");
     $("interactions-panel").hidden = pending.length === 0;
     $("interactions-count").textContent = pending.length + " awaiting response";
     const el = $("interactions");
@@ -462,81 +2273,302 @@
     el.innerHTML = pending.map((i) => {
       const busy = state.busy.has("respond:" + i.id);
       const err = state.errors["respond:" + i.id];
-      const meta = `<div class="meta">
-          <span>session ${esc(String(i.session_id).slice(0, 8))}</span>
-          <span>request ${esc(String(i.id).slice(0, 8))}</span>
-          <span data-expiry="${esc(i.expires_at)}">${esc(fmtRemaining(i.expires_at))}</span>
-        </div>`;
-      if (i.kind === "plan") {
-        const input = i.tool_input && typeof i.tool_input === "object" ? i.tool_input : {};
-        const plan = typeof input.plan === "string" && input.plan.trim() ? input.plan : (i.summary || "");
-        const planFile = input.planFilePath || input.plan_file_path || input.path || "";
+      const meta = `<div class="meta"><span>session ${esc(shortId(i.session_id))}</span><span>request ${esc(shortId(i.id))}</span><span data-expiry="${esc(i.expires_at)}">${esc(fmtRemaining(i.expires_at))}</span></div>`;
+      if (i.kind === "question") {
         return `<article class="interaction" data-interaction="${esc(i.id)}">
-          <div class="ihead">
-            <span class="tool">ExitPlanMode</span>
-            <span class="where">${esc(i.project)} · ${esc(i.session_title)}</span>
-            <span class="badge pending">PLAN READY</span>
-          </div>
+          <div class="ihead"><span class="tool-chip">AskUserQuestion</span><span class="where">${esc(i.project || "")} · ${esc(i.session_title || "")}</span>${statusBadge("QUESTION", "tone-warning", "no-dot")}</div>
+          <div class="summary">${esc(interactionSummary(i))}</div>
+          ${meta}
+          <div class="actions"><button class="btn primary small" type="button" data-open-interaction="${esc(i.id)}">Answer question</button></div>
+        </article>`;
+      }
+      if (i.kind === "plan") {
+        const plan = interactionPlanText(i);
+        return `<article class="interaction" data-interaction="${esc(i.id)}">
+          <div class="ihead"><span class="tool-chip">ExitPlanMode</span><span class="where">${esc(i.project || "")} · ${esc(i.session_title || "")}</span>${statusBadge("PLAN READY", "tone-warning", "no-dot")}</div>
           <div class="summary">Plan for approval</div>
-          ${planFile ? `<div class="hint">Plan file: ${esc(String(planFile))}</div>` : ""}
           <pre>${esc(plan)}</pre>
           ${meta}
           <textarea data-message-for="${esc(i.id)}" placeholder="Feedback to revise the plan (required for Revise; optional for Reject)"></textarea>
           <div class="actions">
-            <button class="btn primary" type="button" data-action="approve" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Approve plan</button>
-            <button class="btn" type="button" data-action="revise" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Revise plan</button>
-            <button class="btn danger" type="button" data-action="reject" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Reject plan</button>
-            <span class="hint">Approval applies only to this plan.</span>
+            <button class="btn primary small" type="button" data-action="approve" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Approve plan</button>
+            <button class="btn small" type="button" data-action="revise" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Revise plan</button>
+            <button class="btn danger small" type="button" data-action="reject" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Reject plan</button>
           </div>
           ${err ? `<div class="inline-error">${esc(err)}</div>` : ""}
         </article>`;
       }
-      let operation = "";
-      if (i.tool_input && typeof i.tool_input === "object") {
-        if (typeof i.tool_input.command === "string") {
-          operation = i.tool_input.command;
-        } else {
-          operation = JSON.stringify(i.tool_input, null, 2);
-        }
-      } else if (i.tool_input != null) {
-        operation = String(i.tool_input);
-      }
-      const extra = i.permission_suggestions && Array.isArray(i.permission_suggestions) && i.permission_suggestions.length
-        ? '<details><summary class="hint">permission suggestions (' + i.permission_suggestions.length + ')</summary><pre>' + esc(JSON.stringify(i.permission_suggestions, null, 2)) + '</pre></details>'
-        : "";
+      const operation = interactionCommand(i) || prettyJson(i.tool_input);
       return `<article class="interaction" data-interaction="${esc(i.id)}">
-        <div class="ihead">
-          <span class="tool">${esc(i.tool_name)}</span>
-          <span class="where">${esc(i.project)} · ${esc(i.session_title)}</span>
-          <span class="badge pending">PENDING</span>
-        </div>
-        <div class="summary">${esc(i.summary)}</div>
+        <div class="ihead"><span class="tool-chip">${esc(i.tool_name || "")}</span><span class="where">${esc(i.project || "")} · ${esc(i.session_title || "")}</span>${statusBadge("PENDING", "tone-warning", "no-dot")}</div>
+        <div class="summary">${esc(i.summary || "")}</div>
         <pre>${esc(operation)}</pre>
-        ${extra}
         ${meta}
         <textarea data-message-for="${esc(i.id)}" placeholder="Optional explanation when rejecting (not sent on approve)"></textarea>
         <div class="actions">
-          <button class="btn primary" type="button" data-action="approve" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Approve once</button>
-          <button class="btn danger" type="button" data-action="reject" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Reject</button>
-          <span class="hint">Approval applies only to this request.</span>
+          <button class="btn primary small" type="button" data-action="approve" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Approve once</button>
+          <button class="btn danger small" type="button" data-action="reject" data-id="${esc(i.id)}" ${busy ? "disabled" : ""}>Reject</button>
         </div>
         ${err ? `<div class="inline-error">${esc(err)}</div>` : ""}
       </article>`;
     }).join("");
   }
-
-  function renderDevices() {
-    if (!state.auth || !state.auth.local) { $("devices").innerHTML = ""; return; }
-    if (!state.devices.length) {
-      $("devices").innerHTML = '<div class="hint">No paired devices.</div>';
+  async function respondFromPanel(id, action) {
+    const inter = state.interactions.find((i) => i.id === id);
+    if (!inter) return;
+    const key = "respond:" + id;
+    if (state.busy.has(key)) return;
+    const ta = document.querySelector(`textarea[data-message-for="${cssEscape(id)}"]`);
+    const message = ta ? ta.value : "";
+    if (action === "revise" && !message.trim()) {
+      state.errors[key] = "Enter feedback to revise the plan.";
+      renderInteractions();
       return;
     }
-    $("devices").innerHTML = state.devices.map(d => `<div class="device-row">
-      <div><strong>${esc(d.name)}</strong> <span class="dmeta">paired ${esc(fmtTime(d.created_at))} · last seen ${esc(fmtTime(d.last_seen_at))}</span></div>
-      <button class="btn small danger" type="button" data-revoke-device="${esc(d.id)}" data-device-name="${esc(d.name)}">Revoke</button>
-    </div>`).join("");
+    if (action === "approve" && inter.kind !== "plan" && interactionHighRisk(inter)) {
+      const confirmed = await confirmDialog({
+        title: "Confirm high-risk action",
+        html: `<div>This command matches patterns that can delete data or change repository state.</div><div class="code-box" style="margin-top:10px">${esc(interactionCommand(inter) || "")}</div>`,
+        confirmLabel: "Approve anyway", danger: true
+      });
+      if (!confirmed) return;
+    }
+    state.busy.add(key);
+    state.errors[key] = null;
+    renderInteractions();
+    try {
+      const ok = await respondAction(id, action, {
+        sessionId: inter.session_id, message: action === "reject" || action === "revise" ? message : null,
+        onError: (msg) => { state.errors[key] = msg; }
+      });
+      if (!ok) renderInteractions();
+    } finally {
+      state.busy.delete(key);
+      renderInteractions();
+    }
   }
 
+  // ----- Composer/drafts/attachments -----
+  function draftKey(sessionId) { return "crc_draft_" + sessionId; }
+  function loadDraft(sessionId) {
+    let draft = "";
+    try { draft = localStorage.getItem(draftKey(sessionId)) || ""; } catch (_) {}
+    state.drafts[sessionId] = draft;
+    const ta = $("session-composer");
+    if (ta) { ta.value = draft; autoGrow(ta); }
+    $("composer-error").innerHTML = "";
+    updateSendEnabled();
+  }
+  function saveDraft(sessionId, value) {
+    state.drafts[sessionId] = value;
+    try { if (value) localStorage.setItem(draftKey(sessionId), value); else localStorage.removeItem(draftKey(sessionId)); } catch (_) {}
+  }
+  function autoGrow(ta) {
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.min(160, Math.max(24, ta.scrollHeight)) + "px";
+  }
+  function updateSendEnabled() {
+    const ta = $("session-composer");
+    const btn = $("send-btn");
+    if (!ta || !btn) return;
+    const hasDraft = ta.value.trim().length > 0;
+    const canSend = (hasDraft || state.staged.length > 0) && !state.sending;
+    btn.disabled = !canSend;
+    $("send-label").textContent = state.sending ? "Sending" : "Send";
+    ta.disabled = state.sending;
+    $("attach-btn").disabled = state.sending;
+  }
+  function showComposerError(message) {
+    $("composer-error").innerHTML = message ? `<div class="error-banner" style="margin-bottom:8px">${icon("error", "sm")}<span>${esc(message)}</span></div>` : "";
+  }
+  function openAttachmentPicker() {
+    if (state.sending) return;
+    openSheet(`
+      <div class="sheet-head"><div class="sheet-title" style="flex:1">Attach</div><button class="icon-btn" type="button" data-close-sheet title="Close">${icon("close")}</button></div>
+      <button class="btn block" type="button" id="pick-photos" style="margin-bottom:10px">${icon("image", "sm")}Photos</button>
+      <button class="btn block" type="button" id="pick-files">${icon("attach", "sm")}Files</button>`);
+    $("pick-photos").addEventListener("click", () => { closeSheet(); triggerFilePicker("image/*"); });
+    $("pick-files").addEventListener("click", () => { closeSheet(); triggerFilePicker(""); });
+  }
+  function triggerFilePicker(accept) {
+    const input = $("attachment-input");
+    input.accept = accept || "";
+    input.value = "";
+    input.click();
+  }
+  function stageFiles(fileList) {
+    let count = state.staged.length;
+    let total = state.staged.reduce((sum, item) => sum + item.file.size, 0);
+    let error = null;
+    for (const file of Array.from(fileList || [])) {
+      if (count >= 5) { error = "At most 5 attachments per prompt"; break; }
+      if (file.size <= 0 || file.size > 25 * 1024 * 1024) { error = file.name + " exceeds the 25 MiB limit"; continue; }
+      if (total + file.size > 50 * 1024 * 1024) { error = "Attachments exceed the 50 MiB total limit"; break; }
+      const preview = String(file.type || "").startsWith("image/") ? URL.createObjectURL(file) : null;
+      state.staged.push({ id: "staged-" + (state.stagedSeq++), file, preview });
+      count++; total += file.size;
+    }
+    showComposerError(error);
+    renderStaged();
+    updateSendEnabled();
+  }
+  function removeStaged(id) {
+    const item = state.staged.find((x) => x.id === id);
+    if (item && item.preview) { try { URL.revokeObjectURL(item.preview); } catch (_) {} }
+    state.staged = state.staged.filter((x) => x.id !== id);
+    renderStaged();
+    updateSendEnabled();
+  }
+  function renderStaged() {
+    const row = $("staged-attachments");
+    if (!row) return;
+    if (!state.staged.length) { row.hidden = true; row.innerHTML = ""; return; }
+    row.hidden = false;
+    row.innerHTML = state.staged.map((item) => `<div class="staged-chip">
+      ${item.preview ? `<img src="${esc(item.preview)}" alt="">` : icon("description", "sm")}
+      <span class="sname">${esc(item.file.name)}</span>
+      <button class="sremove" type="button" data-remove-staged="${esc(item.id)}" title="Remove attachment" ${state.sending ? "disabled" : ""}>${icon("close", "xs")}</button>
+    </div>`).join("");
+  }
+  async function uploadAttachment(sessionId, file) {
+    const url = "/api/v1/sessions/" + encodeURIComponent(sessionId) + "/attachments?filename=" + encodeURIComponent(file.name);
+    const res = await api(url, { method: "POST", headers: { "content-type": file.type || "application/octet-stream" }, body: file });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || ("Upload failed (" + res.status + ")"));
+    if (!data.attachment || !data.attachment.id) throw new Error("Upload response was missing attachment id");
+    return data.attachment.id;
+  }
+  async function sendPrompt() {
+    const sessionId = state.openSessionId;
+    const ta = $("session-composer");
+    if (!sessionId || !ta || state.sending) return;
+    const text = ta.value;
+    const staged = state.staged.slice();
+    if (!text.trim() && !staged.length) return;
+    state.sending = true;
+    showComposerError(null);
+    updateSendEnabled();
+    const btn = $("send-btn");
+    if (btn) btn.innerHTML = `<span class="spinner sm"></span><span id="send-label">Sending</span>`;
+    try {
+      const attachmentIds = [];
+      for (const item of staged) attachmentIds.push(await uploadAttachment(sessionId, item.file));
+      const requestId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+      const body = { prompt: text, client_request_id: requestId };
+      if (attachmentIds.length) body.attachment_ids = attachmentIds;
+      await apiJson("/api/v1/sessions/" + encodeURIComponent(sessionId) + "/prompts", {
+        method: "POST", headers: jsonHeaders(), body: JSON.stringify(body)
+      });
+      saveDraft(sessionId, "");
+      if (ta) { ta.value = ""; autoGrow(ta); }
+      for (const item of state.staged) if (item.preview) { try { URL.revokeObjectURL(item.preview); } catch (_) {} }
+      state.staged = [];
+      renderStaged();
+      toast("Prompt queued for delivery");
+      await refreshPrompts(sessionId);
+      pollConversation();
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      showComposerError(error && error.message ? error.message : "Could not send the prompt. Your draft and attachments were kept.");
+    } finally {
+      state.sending = false;
+      if (btn) btn.innerHTML = `${icon("send", "sm")}<span id="send-label">Send</span>`;
+      updateSendEnabled();
+    }
+  }
+  async function retryPromptFromConversation(promptId) {
+    const sessionId = state.openSessionId;
+    if (!sessionId) return;
+    const prompts = state.prompts[sessionId] || [];
+    const prompt = prompts.find((p) => p.id === promptId);
+    if (!prompt) return;
+    const uncertain = String(prompt.status || "").toUpperCase() === "DELIVERY_UNCERTAIN";
+    const confirmed = await confirmDialog({
+      title: uncertain ? "Resend uncertain prompt?" : "Retry failed prompt?",
+      message: uncertain
+        ? "Delivery was not confirmed. Resending could duplicate the prompt in Claude Desktop. Only resend if you have checked the session."
+        : "Send this prompt again as a new request?",
+      confirmLabel: "Send again"
+    });
+    if (!confirmed) return;
+    try {
+      const requestId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+      await apiJson("/api/v1/sessions/" + encodeURIComponent(sessionId) + "/prompts", {
+        method: "POST", headers: jsonHeaders(), body: JSON.stringify({ prompt: prompt.prompt || "", client_request_id: requestId })
+      });
+      toast("Prompt queued again");
+      refreshPrompts(sessionId);
+      pollConversation();
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      toast(error && error.message ? error.message : "Could not retry the prompt.");
+    }
+  }
+  function openMediaPreview(url) {
+    const box = $("lightbox");
+    box.innerHTML = `<button class="close-lb" type="button" title="Close">${icon("close")}</button><img src="${esc(url)}" alt="Image preview">`;
+    box.hidden = false;
+    box.querySelector(".close-lb").addEventListener("click", () => { box.hidden = true; box.innerHTML = ""; });
+    box.addEventListener("click", (event) => { if (event.target === box) { box.hidden = true; box.innerHTML = ""; } }, { once: true });
+  }
+  async function previewDocument(tile) {
+    const url = tile.dataset.docUrl;
+    const name = tile.dataset.docName || "document";
+    const type = tile.dataset.docType || "";
+    if (!url) return;
+    openSheet(`
+      <div class="sheet-head"><div class="sheet-title" style="flex:1">${esc(name)}</div><button class="icon-btn" type="button" data-close-sheet title="Close">${icon("close")}</button></div>
+      <div id="doc-preview-body"><div class="center-box"><span class="spinner"></span></div></div>`);
+    const body = $("doc-preview-body");
+    try {
+      const res = await api(url);
+      if (!res.ok) throw new Error("Could not load document (" + res.status + ")");
+      const isText = type.startsWith("text/") || /\.(txt|md|json|log|csv|xml|yaml|yml)$/i.test(name);
+      if (isText) {
+        const text = await res.text();
+        body.innerHTML = `<pre class="md-code" style="max-height:60vh">${esc(text)}</pre>`;
+        return;
+      }
+      const blob = await res.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      if (type === "application/pdf" || /\.pdf$/i.test(name)) {
+        body.innerHTML = `<iframe src="${esc(objectUrl)}" style="width:100%;height:60vh;border:0;border-radius:12px"></iframe>`;
+      } else {
+        body.innerHTML = `<div class="hint">Preview is not available for this file type.</div><iframe src="${esc(objectUrl)}" hidden></iframe>`;
+      }
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      body.innerHTML = `<div class="error-banner">${icon("error", "sm")}<span>${esc(error && error.message ? error.message : "Could not preview document.")}</span></div>`;
+    }
+  }
+  async function downloadDocument(tile) {
+    const url = tile.dataset.docUrl;
+    const name = tile.dataset.docName || "document";
+    if (!url) return;
+    try {
+      const res = await api(url);
+      if (!res.ok) throw new Error("Download failed (" + res.status + ")");
+      const blob = await res.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objectUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 5000);
+    } catch (error) {
+      if (error && error.message === "unauthorized") return;
+      toast(error && error.message ? error.message : "Could not download document.");
+    }
+  }
+
+  // ----- Devices/pairing panel -----
+  function renderDevices() {
+    if (!state.auth || !state.auth.local) { $("devices").innerHTML = ""; return; }
+    if (!state.devices.length) { $("devices").innerHTML = '<div class="hint">No paired devices.</div>'; return; }
+    $("devices").innerHTML = state.devices.map((d) => `<div class="device-row">
+      <div><strong>${esc(d.name)}</strong> <span class="dmeta">paired ${esc(fmtTime(d.created_at))} · last seen ${esc(fmtTime(d.last_seen_at))}</span></div>
+      <button class="btn danger small" type="button" data-revoke-device="${esc(d.id)}" data-device-name="${esc(d.name)}">Revoke</button>
+    </div>`).join("");
+  }
   function renderPairPanel() {
     const wrap = $("pair-panel");
     if (!state.auth || !state.auth.local) { wrap.hidden = true; return; }
@@ -551,109 +2583,53 @@
       $("pair-code-expiry").textContent = "";
     }
   }
-
-  function renderSessions() {
-    updateStats();
-    const query = state.sessionSearch.trim().toLowerCase();
-    const visible = query
-      ? state.sessions.filter((s) => [s.title, s.project, s.cwd, s.id]
-          .some((value) => String(value || "").toLowerCase().includes(query)))
-      : state.sessions;
-    $("sessions-count").textContent = query
-      ? visible.length + " of " + state.sessions.length + " tracked"
-      : state.sessions.length + " tracked";
-    const el = $("sessions");
-    const active = document.activeElement;
-    const focusSid = active && active.dataset ? active.dataset.draftFor : null;
-    let selStart = null, selEnd = null;
-    if (focusSid && typeof active.selectionStart === "number") {
-      selStart = active.selectionStart; selEnd = active.selectionEnd;
-    }
-    if (!state.sessions.length) {
-      el.innerHTML = '<div class="empty">No sessions yet. Start a Claude Code session with hooks active.</div>';
-      return;
-    }
-    if (!visible.length) {
-      el.innerHTML = '<div class="empty">No sessions match your search.</div>';
-      return;
-    }
-    el.innerHTML = visible.map((s) => {
-      let draft = state.drafts[s.id];
-      if (draft == null) {
-        try { draft = localStorage.getItem("crc_draft_" + s.id) || ""; } catch (_) { draft = ""; }
-        state.drafts[s.id] = draft;
-      }
-      const pending = state.interactions.find(i => i.session_id === s.id && i.status === "PENDING");
-      const pendingHtml = pending
-        ? `<div class="pending-banner"><strong>Pending permission</strong> · ${esc(pending.tool_name)}<br>${esc(pending.summary)}<br><span class="hint">Respond in “Pending permissions” above.</span></div>`
-        : "";
-      const tool = s.current_tool ? `<div class="kv"><div class="k">Current tool</div><div class="v mono">${esc(s.current_tool)}</div></div>` : "";
-      const prompt = s.last_prompt ? `<div class="kv"><div class="k">Last prompt</div><div class="v">${esc(s.last_prompt.length > 240 ? s.last_prompt.slice(0, 240) + "…" : s.last_prompt)}</div></div>` : "";
-      const reply = s.last_assistant ? `<div class="kv"><div class="k">Last response</div><div class="v">${esc(s.last_assistant.length > 300 ? s.last_assistant.slice(0, 300) + "…" : s.last_assistant)}</div></div>` : "";
-      const promptList = (state.prompts[s.id] || []).slice(0, 3).map(p => `<div class="prompt-item">
-          <div class="pline"><span class="badge ${stateClass(p.status)}">${esc(stateLabel(p.status))}</span>
-          <span class="hint">${esc(fmtTime(p.updated_at))}</span></div>
-          <div class="ptext">${esc(p.prompt.length > 160 ? p.prompt.slice(0, 160) + "…" : p.prompt)}</div>
-          ${p.error ? `<div class="perror">${esc(p.error)}</div>` : ""}
-          ${!p.error && p.detail ? `<div class="hint">${esc(p.detail)}</div>` : ""}
-        </div>`).join("");
-      const promptsHtml = promptList ? `<div class="prompts">${promptList}</div>` : "";
-      const busy = state.busy.has("send:" + s.id);
-      const err = state.errors["send:" + s.id];
-      return `<article class="session">
-        <div class="row">
-          <div class="project">${esc(s.project || "unknown-project")}</div>
-          <span class="badge ${stateClass(s.state)}">${esc(stateLabel(s.state))}</span>
-        </div>
-        <div class="title">${esc(s.title || "")}</div>
-        <div class="cwd">${esc(s.cwd || "")}</div>
-        ${pendingHtml}${tool}${prompt}${reply}
-        <div class="meta"><span>session ${esc(String(s.id).slice(0, 8))}</span><span title="${esc(absTime(s.last_activity))}">active ${esc(fmtTime(s.last_activity))}</span><button class="btn small danger" type="button" data-archive-session="${esc(s.id)}" data-session-title="${esc(s.title || s.project || s.id)}">Archive</button></div>
-        <div class="composer">
-          <textarea data-draft-for="${esc(s.id)}" rows="2" placeholder="Send a prompt to this session…">${esc(draft)}</textarea>
-          <div class="actions">
-            <span class="hint">Delivered to the existing session; confirmation arrives via hook.</span>
-            <button class="btn primary" type="button" data-send-for="${esc(s.id)}" ${busy || !draft.trim() ? "disabled" : ""}>${busy ? "Sending…" : "Send"}</button>
-          </div>
-          ${err ? `<div class="inline-error">${esc(err)}</div>` : ""}
-          ${promptsHtml}
-        </div>
-      </article>`;
-    }).join("");
-    if (focusSid) {
-      const target = document.querySelector(`textarea[data-draft-for="${cssEscape(focusSid)}"]`);
-      if (target) {
-        target.focus();
-        if (selStart != null) { try { target.setSelectionRange(selStart, selEnd); } catch (_) {} }
-      }
+  async function createPairingCode() {
+    $("create-code-btn").disabled = true;
+    try {
+      const data = await apiJson("/api/v1/pairing/challenges", { method: "POST" });
+      state.pairChallenge = data;
+      renderPairPanel();
+    } catch (error) {
+      if (error && error.message !== "unauthorized") toast(error.message || "Could not create pairing code.");
+    } finally {
+      $("create-code-btn").disabled = false;
     }
   }
+  async function revokeDevice(id, name) {
+    const confirmed = await confirmDialog({ title: "Revoke device?", message: `Revoke device "${name}"? It will need to pair again.`, confirmLabel: "Revoke", danger: true });
+    if (!confirmed) return;
+    try {
+      await apiJson("/api/v1/devices/" + encodeURIComponent(id), { method: "DELETE" });
+      if (state.auth && state.auth.device_id === id) { window.location.reload(); return; }
+      await refreshDevices();
+    } catch (error) {
+      if (error && error.message !== "unauthorized") toast(error.message || "Could not revoke device.");
+    }
+  }
+  async function unpairSelf() {
+    if (!state.auth || state.auth.local) return;
+    await revokeDevice(state.auth.device_id, state.auth.device_name || "this device");
+  }
 
+  // ----- Live events -----
   function renderEvents() {
     const el = $("events");
     $("events-count").textContent = state.events.length ? "newest first" : "";
     if (!state.events.length) {
-      el.innerHTML = '<div class="empty">Events will stream here as Claude works.</div>';
+      el.innerHTML = '<div class="empty-state" style="padding:22px 10px"><div class="msg">Events will stream here as Claude works.</div></div>';
       return;
     }
     el.innerHTML = state.events.slice(0, 150).map((e) => {
-      const sess = state.sessions.find(s => s.id === e.session_id);
-      const label = sess ? (sess.project + " · " + String(e.session_id).slice(0, 8)) : "session " + String(e.session_id).slice(0, 8);
-      const detail = e.detail
-        ? `<details><summary>details</summary><pre>${esc(JSON.stringify(e.detail, null, 2))}</pre></details>`
-        : "";
+      const sess = state.sessions.find((s) => s.id === e.session_id);
+      const label = sess ? (sess.project + " · " + shortId(e.session_id)) : "session " + shortId(e.session_id);
+      const detail = e.detail ? `<details><summary>details</summary><pre>${esc(JSON.stringify(e.detail, null, 2))}</pre></details>` : "";
       return `<div class="event">
-        <div class="hline">
-          <span class="kind">${esc(e.kind)}</span>
-          <span class="sess">${esc(label)}</span>
-          <span class="time" title="${esc(absTime(e.ts_ms))}">${esc(fmtTime(e.ts_ms))}</span>
-        </div>
+        <div class="hline"><span class="kind">${esc(e.kind)}</span><span class="sess">${esc(label)}</span><span class="time" title="${esc(absTime(e.ts_ms))}">${esc(fmtTime(e.ts_ms))}</span></div>
         <div class="summary">${esc(e.summary)}</div>
         ${detail}
       </div>`;
     }).join("");
   }
-
   function addEvent(ev) {
     if (!ev || typeof ev.seq !== "number" || state.seen.has(ev.seq)) return;
     state.seen.add(ev.seq);
@@ -663,230 +2639,16 @@
     if (ev.seq > state.cursor) state.cursor = ev.seq;
     renderEvents();
   }
-
-  // ----- Actions -----
-  async function sendPrompt(sessionId) {
-    if (state.busy.has("send:" + sessionId)) return;
-    const ta = document.querySelector(`textarea[data-draft-for="${cssEscape(sessionId)}"]`);
-    const prompt = ta ? ta.value : "";
-    if (!prompt.trim()) return;
-    const requestId = (window.crypto && crypto.randomUUID)
-      ? crypto.randomUUID()
-      : "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
-    state.busy.add("send:" + sessionId);
-    state.errors["send:" + sessionId] = null;
-    renderSessions();
-    try {
-      const res = await api("/api/v1/sessions/" + encodeURIComponent(sessionId) + "/prompts", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ prompt: prompt, client_request_id: requestId })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        state.errors["send:" + sessionId] = data.message || ("Send failed (" + res.status + ")");
-      } else {
-        delete state.drafts[sessionId];
-        try { localStorage.removeItem("crc_draft_" + sessionId); } catch (_) {}
-        refreshPrompts(sessionId);
-      }
-    } catch (_) {
-      state.errors["send:" + sessionId] = "Network error; prompt was not confirmed as sent.";
-    } finally {
-      state.busy.delete("send:" + sessionId);
-      renderSessions();
-    }
-  }
-
-  async function openNewSession() {
-    const form = $("new-session-form");
-    const select = $("new-session-project");
-    $("new-session-error").textContent = "";
-    $("new-session-prompt").value = "";
-    select.innerHTML = "";
-    form.hidden = false;
-    try {
-      const res = await api("/api/v1/projects");
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        $("new-session-error").textContent = data.message || ("Could not load projects (" + res.status + ")");
-        return;
-      }
-      const projects = Array.isArray(data.projects) ? data.projects : [];
-      if (!projects.length) {
-        $("new-session-error").textContent = "No Claude Desktop projects were found.";
-        return;
-      }
-      select.innerHTML = projects.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
-    } catch (_) {
-      $("new-session-error").textContent = "Could not load Claude Desktop projects.";
-    }
-  }
-
-  async function createSession() {
-    const project = $("new-session-project").value;
-    const prompt = $("new-session-prompt").value.trim();
-    const error = $("new-session-error");
-    if (!project) { error.textContent = "Choose a project."; return; }
-    if (!prompt) { error.textContent = "Enter a first prompt."; return; }
-    if (state.busy.has("create-session")) return;
-    const requestId = (window.crypto && crypto.randomUUID)
-      ? crypto.randomUUID()
-      : "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
-    state.busy.add("create-session");
-    $("new-session-submit").disabled = true;
-    error.textContent = "";
-    try {
-      const res = await api("/api/v1/sessions", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ project: project, prompt: prompt, client_request_id: requestId })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        error.textContent = data.message || ("Create failed (" + res.status + ")");
-        return;
-      }
-      if (data.status === "pending") {
-        error.textContent = "Session creation submitted; it will appear when hooks report it.";
-      } else {
-        $("new-session-form").hidden = true;
-      }
-      await refreshAll();
-    } catch (_) {
-      error.textContent = "Network error; session creation was not confirmed.";
-    } finally {
-      state.busy.delete("create-session");
-      $("new-session-submit").disabled = false;
-    }
-  }
-
-  async function archiveSession(id, title) {
-    if (!window.confirm('Archive "' + title + '" in Claude Desktop?')) return;
-    try {
-      const res = await api("/api/v1/sessions/" + encodeURIComponent(id) + "/archive", { method: "POST" });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        window.alert(data.message || ("Archive failed (" + res.status + ")"));
-        return;
-      }
-      state.sessions = state.sessions.filter((s) => s.id !== id);
-      renderSessions();
-      await refreshAll();
-    } catch (_) {
-      window.alert("Network error; archive was not confirmed.");
-    }
-  }
-
-  async function respondInteraction(id, action) {
-    const key = "respond:" + id;
-    if (state.busy.has(key)) return;
-    const inter = state.interactions.find(i => i.id === id);
-    if (!inter) return;
-    let payload = { action: action, session_id: inter.session_id };
-    if (action === "reject" || action === "revise") {
-      const ta = document.querySelector(`textarea[data-message-for="${cssEscape(id)}"]`);
-      payload.message = ta ? ta.value : "";
-    }
-    state.busy.add(key);
-    state.errors[key] = null;
-    renderInteractions();
-    try {
-      const res = await api("/api/v1/interactions/" + encodeURIComponent(id) + "/respond", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        state.errors[key] = data.message || ("Request failed (" + res.status + ")");
-      }
-      await Promise.all([refreshInteractions(), refreshSessions()]);
-    } catch (_) {
-      state.errors[key] = "Network error; decision was not sent.";
-    } finally {
-      state.busy.delete(key);
-      renderInteractions();
-    }
-  }
-
-  async function createPairingCode() {
-    $("create-code-btn").disabled = true;
-    try {
-      const res = await api("/api/v1/pairing/challenges", { method: "POST" });
-      if (res.ok) {
-        state.pairChallenge = await res.json();
-        renderPairPanel();
-      }
-    } catch (_) {} finally { $("create-code-btn").disabled = false; }
-  }
-
-  async function revokeDevice(id, name) {
-    if (!window.confirm("Revoke device \"" + name + "\"? It will need to pair again.")) return;
-    try {
-      const res = await api("/api/v1/devices/" + encodeURIComponent(id), { method: "DELETE" });
-      if (res.ok) {
-        if (state.auth && state.auth.device_id === id) { window.location.reload(); return; }
-        await refreshDevices();
-      }
-    } catch (_) {}
-  }
-
-  async function unpairSelf() {
-    if (!state.auth || state.auth.local) return;
-    await revokeDevice(state.auth.device_id, state.auth.device_name);
-  }
-
-  // ----- Event delegation -----
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const sendBtn = target.closest("button[data-send-for]");
-    if (sendBtn) { sendPrompt(sendBtn.dataset.sendFor); return; }
-    const respondBtn = target.closest("button[data-action][data-id]");
-    if (respondBtn) { respondInteraction(respondBtn.dataset.id, respondBtn.dataset.action); return; }
-    const archiveBtn = target.closest("button[data-archive-session]");
-    if (archiveBtn) { archiveSession(archiveBtn.dataset.archiveSession, archiveBtn.dataset.sessionTitle || ""); return; }
-    if (target.id === "new-session-btn") { openNewSession(); return; }
-    if (target.id === "new-session-submit") { createSession(); return; }
-    if (target.id === "new-session-cancel") { $("new-session-form").hidden = true; return; }
-    const revokeBtn = target.closest("button[data-revoke-device]");
-    if (revokeBtn) { revokeDevice(revokeBtn.dataset.revokeDevice, revokeBtn.dataset.deviceName); return; }
-    if (target.id === "create-code-btn") { createPairingCode(); return; }
-    if (target.id === "unpair-btn") { unpairSelf(); return; }
-    if (target.id === "pair-submit") { submitPairing(); return; }
-  });
-
-  document.addEventListener("input", (event) => {
-    const target = event.target;
-    if (!(target instanceof HTMLTextAreaElement) || !target.dataset.draftFor) return;
-    const sid = target.dataset.draftFor;
-    state.drafts[sid] = target.value;
-    try { localStorage.setItem("crc_draft_" + sid, target.value); } catch (_) {}
-    const btn = document.querySelector(`button[data-send-for="${cssEscape(sid)}"]`);
-    if (btn) btn.disabled = state.busy.has("send:" + sid) || !target.value.trim();
-  });
-
-  $("pair-code").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPairing(); });
-  $("pair-name").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPairing(); });
-  $("session-search").addEventListener("input", (event) => {
-    state.sessionSearch = event.target.value;
-    renderSessions();
-  });
-
-  // ----- SSE -----
   function setConn(kind, text) {
     $("conn").className = "pill " + kind;
     $("conn-text").textContent = text;
   }
-
   async function checkAuthStillValid() {
     try {
       const res = await fetch("/api/v1/auth/status", { credentials: "same-origin", cache: "no-store" });
-      if (res.status === 401) { showPairing(); }
+      if (res.status === 401) showPairing();
     } catch (_) {}
   }
-
   function connectEvents() {
     if (state.es) { try { state.es.close(); } catch (_) {} }
     setConn("connecting", "Connecting…");
@@ -911,25 +2673,52 @@
         }
         if (typeof snap.cursor === "number" && snap.cursor > state.cursor) state.cursor = snap.cursor;
         state.events.sort((a, b) => b.seq - a.seq);
-        if (Array.isArray(snap.interactions)) {
-          state.interactions = snap.interactions;
-          renderInteractions();
-        }
-        renderSessions();
+        if (Array.isArray(snap.interactions)) state.interactions = snap.interactions;
+        renderInteractions();
         renderEvents();
+        if (state.view === "dashboard") renderDashboard();
+        else {
+          if (state.openSessionId && !state.sessions.some((s) => s.id === state.openSessionId)) {
+            toast("Session archived");
+            closeSession(false);
+          } else {
+            renderSessionHeader();
+            renderConversation();
+          }
+        }
         refreshInteractions();
-        state.sessions.forEach(s => refreshPrompts(s.id));
       } catch (_) {}
     });
     es.addEventListener("event", (msg) => {
       try {
         const ev = JSON.parse(msg.data);
         addEvent(ev);
-        if (ev.kind.startsWith("Prompt") || ev.kind === "PromptSubmitted" || ev.kind === "AssistantTurnCompleted") {
-          scheduleRefresh(ev.session_id);
+        if (ev.kind === "SessionArchived") {
+          state.sessions = state.sessions.filter((s) => s.id !== ev.session_id);
+          if (state.view === "session" && state.openSessionId === ev.session_id) {
+            toast("Session archived");
+            closeSession(false);
+          } else if (state.view === "session") {
+            renderConversation();
+          } else renderDashboard();
+          return;
         }
-        if (ev.kind.startsWith("Permission") || ev.kind.startsWith("Interaction") || ev.kind.startsWith("Prompt") || ev.kind === "SessionArchived") {
+        if (ev.kind === "SessionTitleUpdated" || ev.kind === "SessionStarted" || ev.kind === "AssistantTurnCompleted" ||
+            ev.kind === "SessionEnded" || ev.kind === "SessionFailed" || ev.kind === "SessionDisconnected" ||
+            ev.kind === "PromptSubmitted" || ev.kind === "PromptConfirmed") {
           scheduleRefresh();
+        }
+        if (ev.kind.startsWith("Permission") || ev.kind.startsWith("Interaction") ||
+            ev.kind === "QuestionRequested" || ev.kind === "PlanApprovalRequested") {
+          scheduleRefresh();
+          if (state.view === "session") scheduleOpenSessionRefresh();
+        }
+        if (ev.kind.startsWith("Prompt")) {
+          scheduleRefresh(ev.session_id);
+          if (state.view === "session" && state.openSessionId === ev.session_id) scheduleOpenSessionRefresh();
+        }
+        if (state.view === "session" && state.openSessionId === ev.session_id && ev.kind === "AssistantTurnCompleted") {
+          scheduleOpenSessionRefresh();
         }
       } catch (_) {}
     });
@@ -940,12 +2729,170 @@
     });
   }
 
-  // ----- Timers -----
+  // ----- Event delegation -----
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest("[data-close-sheet]")) { closeSheet(); return; }
+    const openSessionEl = target.closest("[data-open-session]");
+    if (openSessionEl) { openSession(openSessionEl.dataset.openSession, false); return; }
+    const folderBtn = target.closest("[data-toggle-folder]");
+    if (folderBtn) {
+      const id = folderBtn.dataset.toggleFolder;
+      if (state.collapsedFolders.has(id)) state.collapsedFolders.delete(id); else state.collapsedFolders.add(id);
+      renderDashboard();
+      return;
+    }
+    const filterBtn = target.closest("[data-filter]");
+    if (filterBtn) {
+      state.sessionFilter = filterBtn.dataset.filter;
+      renderDashboard();
+      return;
+    }
+    if (target.closest("#new-session-btn")) { openNewSessionSheet(); return; }
+    if (target.closest("#session-search-clear")) {
+      state.sessionSearch = "";
+      $("session-search").value = "";
+      renderDashboard();
+      $("session-search").focus();
+      return;
+    }
+    if (target.closest("#pending-callout")) {
+      const panel = $("interactions-panel");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    const notifToggle = target.closest("[data-notif-toggle]");
+    if (notifToggle) { toggleSessionNotification(notifToggle.dataset.notifToggle); return; }
+    const sessionAction = target.closest("[data-session-action]");
+    if (sessionAction) {
+      const action = sessionAction.dataset.sessionAction;
+      if (action === "info") showSessionInfo();
+      else if (action === "notifications") showSessionNotifications();
+      else if (action === "archive") archiveOpenSession();
+      return;
+    }
+    const expandBtn = target.closest("[data-toggle-expand]");
+    if (expandBtn) { toggleExpanded(expandBtn.dataset.toggleExpand); return; }
+    const zoom = target.closest("[data-zoom-src]");
+    if (zoom) { openMediaPreview(zoom.dataset.zoomSrc); return; }
+    const docPreview = target.closest("[data-doc-preview]");
+    if (docPreview) { previewDocument(docPreview.closest(".doc-tile")); return; }
+    const docDownload = target.closest("[data-doc-download]");
+    if (docDownload) { downloadDocument(docDownload.closest(".doc-tile")); return; }
+    const retryPrompt = target.closest("[data-retry-prompt]");
+    if (retryPrompt) { retryPromptFromConversation(retryPrompt.dataset.retryPrompt); return; }
+    const openInteraction = target.closest("[data-open-interaction]");
+    if (openInteraction) { openInteractionSheet(openInteraction.dataset.openInteraction); return; }
+    const submitQuestion = target.closest("[data-submit-question]");
+    if (submitQuestion) { submitInlineQuestion(submitQuestion.dataset.submitQuestion); return; }
+    const removeStaged = target.closest("[data-remove-staged]");
+    if (removeStaged) { removeStaged(removeStaged.dataset.removeStaged); return; }
+    const panelAction = target.closest("button[data-action][data-id]");
+    if (panelAction) { respondFromPanel(panelAction.dataset.id, panelAction.dataset.action); return; }
+    if (target.closest("#attach-btn")) { openAttachmentPicker(); return; }
+    if (target.closest("#send-btn")) { sendPrompt(); return; }
+    const revokeBtn = target.closest("button[data-revoke-device]");
+    if (revokeBtn) { revokeDevice(revokeBtn.dataset.revokeDevice, revokeBtn.dataset.deviceName || ""); return; }
+    if (target.closest("#create-code-btn")) { createPairingCode(); return; }
+    if (target.closest("#unpair-btn")) { unpairSelf(); return; }
+    if (target.closest("#pair-submit")) { submitPairing(); return; }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      const lb = $("lightbox");
+      if (!lb.hidden) { lb.hidden = true; lb.innerHTML = ""; return; }
+      if (!$("sheet-layer").hidden) { closeSheet(); return; }
+    }
+    if (event.key === "Enter" && (event.target && event.target.closest && event.target.closest("[data-open-session]"))) {
+      openSession(event.target.closest("[data-open-session]").dataset.openSession, false);
+    }
+  });
+  document.addEventListener("change", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.id === "attachment-input") {
+      stageFiles(target.files);
+      return;
+    }
+    if (target.dataset.qOption) {
+      const [indexStr, optionStr] = target.dataset.qOption.split(":");
+      const index = parseInt(indexStr, 10);
+      const form = target.closest("[data-question-card], .sheet");
+      if (!form) return;
+      const card = target.closest("[data-question-card]");
+      const interactionId = card ? card.dataset.questionCard : null;
+      const interaction = interactionId ? state.interactions.find((i) => i.id === interactionId) : null;
+      const draft = interactionId ? questionDraft(interactionId) : null;
+      if (!draft) return;
+      const qs = interaction ? interactionQuestions(interaction) : [];
+      const q = qs[index];
+      if (!q) return;
+      const option = q.options[parseInt(optionStr, 10)];
+      if (!option) return;
+      if (q.multiSelect) {
+        const list = draft.multi[index] || (draft.multi[index] = []);
+        if (target.checked) { if (!list.includes(option.label)) list.push(option.label); }
+        else draft.multi[index] = list.filter((label) => label !== option.label);
+      } else {
+        draft.single[index] = option.label;
+      }
+      const optionEl = target.closest(".question-option");
+      if (optionEl) {
+        if (!q.multiSelect) {
+          optionEl.parentElement.querySelectorAll(`[data-q-option^="${index}:"]`).forEach((input) => {
+            const label = input.closest(".question-option");
+            if (label) label.classList.toggle("selected", input.checked);
+          });
+        } else {
+          optionEl.classList.toggle("selected", target.checked);
+        }
+      }
+    }
+  });
+  document.addEventListener("input", (event) => {
+    const target = event.target;
+    if (target instanceof HTMLTextAreaElement && target.id === "session-composer") {
+      if (state.openSessionId) saveDraft(state.openSessionId, target.value);
+      autoGrow(target);
+      updateSendEnabled();
+      return;
+    }
+    if (target instanceof HTMLTextAreaElement && target.dataset.qCustom != null) {
+      const index = parseInt(target.dataset.qCustom, 10);
+      const card = target.closest("[data-question-card]");
+      const interactionId = card ? card.dataset.questionCard : null;
+      if (interactionId) {
+        const draft = questionDraft(interactionId);
+        draft.custom[index] = target.value;
+      }
+      return;
+    }
+  });
+  $("pair-code").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPairing(); });
+  $("pair-name").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPairing(); });
+  $("session-search").addEventListener("input", (event) => {
+    state.sessionSearch = event.target.value;
+    renderDashboard();
+  });
+  $("session-composer").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); sendPrompt(); }
+  });
+  $("conversation-pane").addEventListener("scroll", (event) => {
+    const pane = event.target;
+    if (pane.scrollTop <= 4 && state.conv && state.conv.loaded && state.conv.hasMore && !state.conv.loadingOlder) {
+      loadOlderConversation();
+    }
+  });
+  window.addEventListener("popstate", () => {
+    if (!state.auth) return;
+    routeFromLocation();
+  });
+
   setInterval(() => {
     const now = Date.now();
     document.querySelectorAll("[data-expiry]").forEach((el) => {
-      const expires = Number(el.dataset.expiry);
-      el.textContent = fmtRemaining(expires);
+      el.textContent = fmtRemaining(Number(el.dataset.expiry));
     });
     if (state.pairChallenge) {
       $("pair-code-expiry").textContent = fmtRemaining(state.pairChallenge.expires_at);
@@ -954,7 +2901,7 @@
         $("pair-code-display").hidden = true;
       }
     }
-    const anyExpiring = state.interactions.some(i => i.expires_at <= now + 1000);
+    const anyExpiring = state.interactions.some((i) => i.expires_at <= now + 1000);
     if (anyExpiring && !state.expiryRefreshPending) {
       state.expiryRefreshPending = true;
       setTimeout(() => { state.expiryRefreshPending = false; refreshInteractions(); }, 900);
@@ -962,6 +2909,9 @@
   }, 1000);
 
   async function init() {
+    hydrateIcons(document);
+    renderDashboard();
+    renderStaged();
     try {
       const res = await fetch("/api/v1/auth/status", { credentials: "same-origin", cache: "no-store" });
       if (!res.ok) { showPairing(); return; }
@@ -970,11 +2920,11 @@
       await refreshAll();
       renderPairPanel();
       connectEvents();
+      routeFromLocation();
     } catch (_) {
       showPairing();
     }
   }
-
   init();
 })();
 </script>

@@ -55,7 +55,18 @@ const COMPOSER_NAME: &str = "Prompt";
 const SEND_BUTTON_NAME: &str = "Send";
 const TITLE_SUFFIX: &str = ", rename session";
 const NEW_SESSION_DOCUMENT_NAME: &str = "Claude";
-const FOLDER_PREFIX: &str = "Folder: ";
+fn folder_label(name: &str) -> Option<&str> {
+    if let Some(value) = name
+        .strip_prefix("Folder: ")
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        return Some(value);
+    }
+    name.strip_prefix("Environment: ")
+        .map(str::trim)
+        .filter(|value| !value.is_empty() && !value.eq_ignore_ascii_case("Local"))
+}
 const NEW_SESSION_PREFIX: &str = "New session in ";
 const SETTLE_TIMEOUT: Duration = Duration::from_secs(5);
 const SELECTION_TIMEOUT: Duration = Duration::from_secs(5);
@@ -63,7 +74,7 @@ const LOCK_NAME: &str = "Local\\ClaudeRemoteControl.UiaAutomation";
 const DEFAULT_LOCK_TIMEOUT_MS: u32 = 15_000;
 const MAX_TITLE_CHARS: usize = 500;
 const MAIN_DOCUMENT_SUFFIX: &str = " - Claude Code";
-const SUPPORTED_DESKTOP_VERSIONS: &[&str] = &["19.28495.1.0"];
+const SUPPORTED_DESKTOP_VERSIONS: &[&str] = &["19.28495.1.0", "19.39161.4.0"];
 const STATUS_SUFFIXES: &[&str] = &[
     "Running",
     "Needs attention",
@@ -809,11 +820,8 @@ impl Ui {
         let mut folders: Vec<String> = Vec::new();
         for button in &buttons {
             let name = bstr_to_string(unsafe { button.CurrentName().unwrap_or_default() });
-            if let Some(value) = name.strip_prefix(FOLDER_PREFIX) {
-                let folder = value.trim();
-                if !folder.is_empty() {
-                    folders.push(folder.to_string());
-                }
+            if let Some(folder) = folder_label(&name) {
+                folders.push(folder.to_string());
             }
         }
         let folder =
@@ -905,11 +913,8 @@ impl Ui {
                     titles.push(title.to_string());
                 }
             }
-            if let Some(value) = name.strip_prefix(FOLDER_PREFIX) {
-                let folder = value.trim();
-                if !folder.is_empty() {
-                    folders.push(folder.to_string());
-                }
+            if let Some(folder) = folder_label(&name) {
+                folders.push(folder.to_string());
             }
         }
         let title = match titles.len() {
@@ -1256,7 +1261,7 @@ impl Ui {
                 if name.ends_with(TITLE_SUFFIX) {
                     title_buttons += 1;
                 }
-                if name.starts_with(FOLDER_PREFIX) {
+                if folder_label(&name).is_some() {
                     folder_buttons += 1;
                 }
                 if name == SEND_BUTTON_NAME {
@@ -2637,8 +2642,23 @@ mod tests {
     }
 
     #[test]
+    fn parses_project_folder_labels_from_old_and_new_desktop_versions() {
+        assert_eq!(
+            folder_label("Folder: claude-remote-control"),
+            Some("claude-remote-control")
+        );
+        assert_eq!(
+            folder_label("Environment: HabitatFlow"),
+            Some("HabitatFlow")
+        );
+        assert_eq!(folder_label("Environment: Local"), None);
+        assert_eq!(folder_label("Runs on: Local"), None);
+    }
+
+    #[test]
     fn classifies_compatibility_and_desktop_paths() {
         assert_eq!(compatibility_for(Some("19.28495.1.0"), true), "supported");
+        assert_eq!(compatibility_for(Some("19.39161.4.0"), true), "supported");
         assert_eq!(
             compatibility_for(Some("19.9903.1.0"), true),
             "unsupported_version"
