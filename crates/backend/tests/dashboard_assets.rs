@@ -147,6 +147,8 @@ async fn dashboard_session_zone_matches_mobile_parity_contract() {
         "id=\"conversation-messages\"",
         "id=\"session-composer\"",
         "id=\"session-filters\"",
+        "id=\"toggle-collapse-all\"",
+        "function updateCollapseAllButton()",
         "id=\"sessions-list\"",
         "id=\"attachment-input\"",
         "id=\"sheet-layer\"",

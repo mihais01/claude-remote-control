@@ -235,7 +235,7 @@
   }
   .pending-callout .ico { flex: 0 0 auto; }
   .pending-callout span { flex: 1; }
-  .sessions-toolbar { display: flex; justify-content: flex-end; margin-top: 16px; }
+  .sessions-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 16px; }
   .search-field {
     display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 0 12px;
     background: var(--popover); border: 1px solid var(--border); border-radius: 12px;
@@ -540,6 +540,7 @@
         </div>
         <button id="pending-callout" class="pending-callout" type="button" hidden></button>
         <div class="sessions-toolbar">
+          <button id="toggle-collapse-all" class="btn" type="button" hidden>Collapse all</button>
           <button id="new-session-btn" class="btn tonal" type="button"><span data-icon="add" data-icon-size="18"></span>New session</button>
         </div>
         <div class="search-field">
@@ -671,6 +672,7 @@
     sessionSearch: "",
     sessionFilter: "all",
     collapsedFolders: new Set(),
+    folderIds: [],
     view: "dashboard",
     openSessionId: null,
     conv: null,
@@ -1037,16 +1039,21 @@
     ).join("");
     const visible = filteredSessions();
     const list = $("sessions-list");
+    state.folderIds = [];
     if (!total) {
+      updateCollapseAllButton();
       list.innerHTML = `<div class="empty-state">${icon("terminal")}<div class="title">No sessions yet</div><div class="msg">Start a Claude Code session on the workstation with hooks active.</div></div>`;
       return;
     }
     if (!visible.length) {
+      updateCollapseAllButton();
       const searching = state.sessionSearch.trim().length > 0;
       list.innerHTML = `<div class="empty-state">${icon("terminal")}<div class="title">${searching ? "No sessions match your search" : "No sessions match this filter"}</div>${searching ? '<div class="msg">Try a different name, project, path, or session ID.</div>' : ""}</div>`;
       return;
     }
     const groups = groupSessionsByFolder(visible);
+    state.folderIds = groups.map((folder) => folder.id);
+    updateCollapseAllButton();
     list.innerHTML = groups.map((folder) => {
       const collapsed = state.collapsedFolders.has(folder.id);
       const cards = collapsed ? "" : `<div class="folder-sessions">${folder.sessions.map(renderSessionCard).join("")}</div>`;
@@ -1062,6 +1069,15 @@
         ${cards}
       </section>`;
     }).join("");
+  }
+  function updateCollapseAllButton() {
+    const btn = $("toggle-collapse-all");
+    if (!btn) return;
+    const ids = state.folderIds || [];
+    if (!ids.length) { btn.hidden = true; return; }
+    btn.hidden = false;
+    const allCollapsed = ids.every((id) => state.collapsedFolders.has(id));
+    btn.textContent = allCollapsed ? "Expand all" : "Collapse all";
   }
   function renderSessionCard(s) {
     const pending = state.interactions.some((i) => i.session_id === s.id && i.status === "PENDING");
@@ -2740,6 +2756,15 @@
     if (folderBtn) {
       const id = folderBtn.dataset.toggleFolder;
       if (state.collapsedFolders.has(id)) state.collapsedFolders.delete(id); else state.collapsedFolders.add(id);
+      renderDashboard();
+      return;
+    }
+    if (target.closest("#toggle-collapse-all")) {
+      const ids = state.folderIds || [];
+      if (!ids.length) return;
+      const allCollapsed = ids.every((id) => state.collapsedFolders.has(id));
+      if (allCollapsed) ids.forEach((id) => state.collapsedFolders.delete(id));
+      else ids.forEach((id) => state.collapsedFolders.add(id));
       renderDashboard();
       return;
     }
