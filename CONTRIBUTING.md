@@ -17,7 +17,7 @@ Prerequisites for building from source:
 - Rust toolchain (stable, `rustup`)
 - Git for Windows (provides Git Bash used by hooks)
 - PowerShell 7 (`pwsh`)
-- Optional for later steps: Flutter stable, Android SDK
+- Optional for the Android app: Flutter stable `3.47.x`, Android SDK (API 24+), JDK 17+
 
 One-time repository setup:
 

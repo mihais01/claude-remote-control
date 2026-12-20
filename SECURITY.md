@@ -4,13 +4,13 @@ Claude Remote Control is a privileged remote-control system for Claude Code sess
 
 ## Supported versions
 
-The project is in pre-release development. Security fixes are applied to the latest `main` branch and to the most recent tagged release once releases begin. Older pre-release snapshots are not supported.
+The project is in pre-release development; the latest tagged pre-release (`v0.1.0`) and `main` receive security fixes. Older pre-release snapshots are not supported.
 
 ## Reporting a vulnerability
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
-Use GitHub's private vulnerability reporting on the repository (Security tab → Report a vulnerability) once enabled. If private reporting is unavailable, contact the maintainer privately through the repository's maintainer profile and request a secure channel before sending details.
+Use GitHub's private vulnerability reporting on the repository (Security tab → Report a vulnerability). If private reporting is unavailable, contact the maintainer privately through the repository's maintainer profile and request a secure channel before sending details.
 
 Please include:
 
@@ -49,5 +49,5 @@ Do not include live API keys, tokens, private keys, personal email addresses, pr
 - Local-environment privacy scan in `scripts/security-check.ps1` that detects values from the developer machine without storing them.
 - Repository-owned Git hooks (`scripts/install-git-hooks.ps1`) for pre-commit, commit-msg, and pre-push checks.
 - GitHub Actions CI/security workflows.
-- Dependency auditing (`cargo audit`) and license checks in CI (expanded in later steps).
+- Dependency auditing (`cargo audit`) and `cargo deny` license/ban/source checks run in CI.
 - No real environment data, conversation transcripts, or credentials are accepted in commits, fixtures, issues, or pull requests.

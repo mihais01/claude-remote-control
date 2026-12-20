@@ -1,8 +1,10 @@
 # Implementation Status
 
-Current step: **Step 7 — Windows integration hardening and security hardening: complete, awaiting review.**
+Current step: **v0.1.0 pre-release preparation (release automation, documentation, real screenshots); Windows installer/hook-scope installer remains planned.**
 
 ## Completed
+
+- **v0.1.0 release preparation:** workspace version `0.1.0`; `CHANGELOG.md` release section; README rewritten for end users with real web + Android screenshots, Windows quick start, manual project-scoped hook setup, and Android build-from-source instructions (no Play Store/APK release asset); `.github/workflows/release.yml` builds Windows binaries zip + `SHA256SUMS.txt` and publishes a GitHub pre-release on `v*` tags; SECURITY/CONTRIBUTING/ANDROID/plan docs updated. Installer/updater and hook-scope installer remain pending.
 
 ### Steps 1–4
 
