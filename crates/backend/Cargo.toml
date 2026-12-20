@@ -30,5 +30,5 @@ time = { version = "0.3", features = ["local-offset"] }
 tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"
 yaml-rust2 = "0.13"
-tokio-tungstenite = "0.24"
+tokio-tungstenite = "0.29"
 futures-util = "0.3"
