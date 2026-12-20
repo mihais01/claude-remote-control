@@ -336,6 +336,19 @@ void main() {
       lessThan(tester.getTopLeft(find.byKey(const Key('session-card-session-2'))).dy),
     );
 
+    await tester.tap(find.byKey(const Key('collapse-all-folders-btn')));
+    await tester.pump();
+    expect(find.byKey(const Key('session-card-session-1')), findsNothing);
+    expect(find.byKey(const Key('session-card-session-2')), findsNothing);
+    expect(find.byKey(const Key('session-card-session-3')), findsNothing);
+    expect(find.text('Expand all'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('collapse-all-folders-btn')));
+    await tester.pump();
+    expect(find.byKey(const Key('session-card-session-1')), findsOneWidget);
+    expect(find.byKey(const Key('session-card-session-2')), findsOneWidget);
+    expect(find.byKey(const Key('session-card-session-3')), findsOneWidget);
+    expect(find.text('Collapse all'), findsOneWidget);
+
     await tester.tap(alphaHeader);
     await tester.pump();
     expect(find.byKey(const Key('session-card-session-1')), findsNothing);

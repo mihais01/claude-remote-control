@@ -86,6 +86,8 @@ class _DashboardTabState extends State<DashboardTab> {
     final theme = Theme.of(context);
     final sessions = controller.sessions.where(_matches).toList();
     final folders = _groupSessionsByFolder(sessions);
+    final allFoldersCollapsed = folders.isNotEmpty &&
+        folders.every((folder) => _collapsedFolders.contains(folder.id));
     final pending = controller.pendingInteractions.length;
     final running = controller.sessions
         .where((session) => session.state == SessionState.running)
@@ -154,14 +156,36 @@ class _DashboardTabState extends State<DashboardTab> {
             ),
           ],
           const SizedBox(height: 16),
-          Align(
-            alignment: Alignment.centerRight,
-            child: FilledButton.tonalIcon(
-              key: const Key('new-session-btn'),
-              onPressed: _openNewSession,
-              icon: const Icon(Icons.add),
-              label: const Text('New session'),
-            ),
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (folders.isNotEmpty)
+                OutlinedButton.icon(
+                  key: const Key('collapse-all-folders-btn'),
+                  onPressed: () => setState(() {
+                    for (final folder in folders) {
+                      if (allFoldersCollapsed) {
+                        _collapsedFolders.remove(folder.id);
+                      } else {
+                        _collapsedFolders.add(folder.id);
+                      }
+                    }
+                  }),
+                  icon: Icon(
+                    allFoldersCollapsed ? Icons.unfold_more : Icons.unfold_less,
+                    size: 18,
+                  ),
+                  label: Text(allFoldersCollapsed ? 'Expand all' : 'Collapse all'),
+                ),
+              FilledButton.tonalIcon(
+                key: const Key('new-session-btn'),
+                onPressed: _openNewSession,
+                icon: const Icon(Icons.add),
+                label: const Text('New session'),
+              ),
+            ],
           ),
           const SizedBox(height: 12),
           TextField(
