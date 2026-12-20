@@ -1,0 +1,86 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build Windows bundle and publish pre-release
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Ensure Rust components
+        shell: pwsh
+        run: |
+          rustup component add rustfmt clippy
+          rustc --version
+          cargo --version
+
+      - name: Verify tag matches workspace version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart('v')
+          $cargo = Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1
+          if (-not $cargo) { throw 'Could not read workspace version from Cargo.toml' }
+          $workspaceVersion = $cargo.Matches[0].Groups[1].Value
+          if ($workspaceVersion -ne $version) {
+            throw "Tag $tag does not match workspace version $workspaceVersion"
+          }
+          Write-Host "Releasing $tag (workspace version $workspaceVersion)"
+
+      - name: Run tests
+        run: cargo test --locked --workspace
+
+      - name: Build release binaries
+        run: cargo build --release --locked -p crc-backend -p crc-hook -p crc-uia
+
+      - name: Package Windows bundle and checksum
+        id: package
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart('v')
+          $name = "crc-windows-x64-v$version"
+          $pkg = Join-Path "dist" $name
+          New-Item -ItemType Directory -Force -Path (Join-Path $pkg "config") | Out-Null
+          foreach ($exe in @('crc-backend.exe', 'crc-hook.exe', 'crc-uia.exe')) {
+            Copy-Item -Path (Join-Path "target/release" $exe) -Destination (Join-Path $pkg $exe) -Force
+          }
+          Copy-Item -Path "config/default.toml" -Destination (Join-Path $pkg "config/default.toml") -Force
+          Copy-Item -Path "config/example.toml" -Destination (Join-Path $pkg "config/example.toml") -Force
+          Copy-Item -Path "README.md" -Destination (Join-Path $pkg "README.md") -Force
+          Copy-Item -Path "LICENSE" -Destination (Join-Path $pkg "LICENSE") -Force
+          $zip = Join-Path "dist" "$name.zip"
+          Compress-Archive -Path (Join-Path $pkg "*") -DestinationPath $zip -Force
+          $hash = (Get-FileHash -Path $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path "dist/SHA256SUMS.txt" -Value "$hash  $name.zip" -Encoding ascii
+          Write-Host "SHA256: $hash  $name.zip"
+          "asset=$zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "name=$name" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Publish GitHub pre-release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $asset = "${{ steps.package.outputs.asset }}"
+          if (-not (Test-Path $asset)) { throw "Missing release asset: $asset" }
+          gh release create $tag $asset "dist/SHA256SUMS.txt" `
+            --prerelease `
+            --title "Claude Remote Control $tag (pre-release)" `
+            --notes-file docs/RELEASE_NOTES.md
